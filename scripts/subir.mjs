@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { subirYouTube } from "./lib/youtube.mjs";
 import { subirInstagram } from "./lib/instagram.mjs";
+import { subirTikTok } from "./lib/tiktok.mjs";
 import { subirRelease, borrarRelease } from "./lib/storage.mjs";
 import { enviarAviso } from "./lib/mail.mjs";
 
@@ -31,8 +32,11 @@ function pistaError(err) {
   if (/instagram|graph\.facebook/.test(t) && /invalid|expired|error|token|permission/i.test(t)) {
     return "Instagram rechazo la publicacion. Revisa IG_USER_ID e IG_ACCESS_TOKEN (el token vence cada 60 dias y la cuenta debe ser profesional vinculada a una pagina de Facebook).";
   }
+  if (/tiktok/.test(t) && /invalid|expired|error|token|scope|permission|unverified/i.test(t)) {
+    return "TikTok rechazo la publicacion. Revisa TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET y TIKTOK_REFRESH_TOKEN. La app debe tener aprobado el scope video.publish (en modo sandbox solo publica como SELF_ONLY). Genera un token nuevo con: node scripts/obtener_refresh_token_tiktok.mjs <client_key> <client_secret>.";
+  }
   if (/quota|dailyLimitExceeded|rateLimitExceeded/.test(t)) {
-    return "Se agoto la cuota diaria de la API. Reintenta mas tarde o revisa la cuota en Google Cloud / Meta.";
+    return "Se agoto la cuota diaria de la API. Reintenta mas tarde o revisa la cuota en Google Cloud / Meta / TikTok.";
   }
   return "";
 }
@@ -54,7 +58,15 @@ try {
   console.log("YouTube:", ytId);
 
   let igId = null;
+  let ttId = null;
   if (modo === "publicar") {
+    try {
+      ttId = await subirTikTok(videoPath, `${titulo}. ${meta.tema} #Shorts #ModoCurioso`, modo);
+      console.log("TikTok:", ttId);
+    } catch (e) {
+      console.error("TikTok fallo:", e?.message || e);
+      throw e;
+    }
     igId = await subirInstagram(rel.url, `${titulo}. ${meta.tema} #Shorts #ModoCurioso`);
     console.log("Instagram:", igId);
   }
@@ -64,7 +76,7 @@ try {
 
   await avisar(
     "Se ha publicado el video",
-    `Tema: ${meta.tema}\nTitulo: ${titulo}\nYouTube ID: ${ytId}\nInstagram ID: ${igId || "(borrador, no publicado)"}\nModo: ${modo}`
+    `Tema: ${meta.tema}\nTitulo: ${titulo}\nYouTube ID: ${ytId}\nTikTok ID: ${ttId || "(borrador o no publicado)"}\nInstagram ID: ${igId || "(borrador, no publicado)"}\nModo: ${modo}`
   );
   console.log("OK");
 } catch (err) {
