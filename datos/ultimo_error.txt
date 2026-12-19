@@ -1,13 +1,13 @@
 Modo: borrador
 Fallos:
-Usas solo el 10% de tu cerebro:
-; includeSubDomains; preload',
+Los humanos usan solo 3 sentidos:
+ncludeSubDomains; preload',
     vary: 'Origin',
     'x-content-type-options': 'nosniff',
     'x-openai-proxy-wasm': 'v0.1',
-    'x-request-id': 'req_3a211f697d6a4e748074e6f42c0ce6ae'
+    'x-request-id': 'req_16d05c958c674303b3bb7e6b51a49044'
   },
-  request_id: 'req_3a211f697d6a4e748074e6f42c0ce6ae',
+  request_id: 'req_16d05c958c674303b3bb7e6b51a49044',
   error: {
     message: 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.',
     type: 'insufficient_quota',
@@ -20,7 +20,7 @@ Usas solo el 10% de tu cerebro:
 }
 
 Node.js v20.20.2
-Command failed: node scripts/guion.mjs Usas solo el 10% de tu cerebro output cerebro
+Command failed: node scripts/guion.mjs Los humanos usan solo 3 sentidos output cerebro
 file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:59
             return new RateLimitError(status, error, message, headers);
                    ^
@@ -30,27 +30,27 @@ RateLimitError: 429 You have no credits remaining. Add credits to continue using
     at OpenAI.makeStatusError (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:295:25)
     at OpenAI.makeRequest (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:339:30)
     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-    at async generarGuion (file:///home/runner/work/modo-curioso/modo-curioso/scripts/lib/llm.mjs:8:15)
+    at async generarGuion (file:///home/runner/work/modo-curioso/modo-curioso/scripts/lib/llm.mjs:37:15)
     at async file:///home/runner/work/modo-curioso/modo-curioso/scripts/guion.mjs:12:15 {
   status: 429,
   headers: {
     'access-control-expose-headers': 'CF-Ray, CF-Ray',
     'alt-svc': 'h3=":443"; ma=86400',
     'cf-cache-status': 'DYNAMIC',
-    'cf-ray': 'a6c3e1943af82289-SJC',
+    'cf-ray': 'a6c3ecf55f161fd1-IAD',
     connection: 'keep-alive',
     'content-length': '283',
     'content-type': 'application/json; charset=utf-8',
-    date: 'Sat, 19 Dec 2026 05:07:00 GMT',
+    date: 'Sat, 19 Dec 2026 05:14:46 GMT',
     server: 'cloudflare',
-    'set-cookie': '__cf_bm=kV9UaQWR_taqjsSxxtbOOVicFC2Uu4TbeopxA6zhbVo-1797656819.8789103-1.0.1.1-NUjh0MYi2hjWA93jYiw9ATNd24M3cVR00dzEb4ldoBMmciuMiPF.hPXyCWzBTF5IfhfkEmB83Q.pVMrSiXBh5TmMp764jqdqBRVhJtQwVCRIIN7XkwS7i0dz3Ped4Y8G; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com; Expires=Sat, 19 Dec 2026 05:37:00 GMT',
+    'set-cookie': '__cf_bm=bdn9G2IJRMdVbGkzdvB0bYBmvcnsIiEdLIVSa4rXCRY-1797657285.9728835-1.0.1.1-8rnUdf3G6rWmpYo7B56To.S6GeqLKG0Yz8BSxCrhqSCMCKoc8Jand1FzbdUlQC2N2h9Qkwk_N1NNYS.Xzk29QHyktVIrrEPJrLtQ7ktiSoWcVB..4cCn4bRV_eeWJe8b; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com; Expires=Sat, 19 Dec 2026 05:44:46 GMT',
     'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
     vary: 'Origin',
     'x-content-type-options': 'nosniff',
     'x-openai-proxy-wasm': 'v0.1',
-    'x-request-id': 'req_3a211f697d6a4e748074e6f42c0ce6ae'
+    'x-request-id': 'req_16d05c958c674303b3bb7e6b51a49044'
   },
-  request_id: 'req_3a211f697d6a4e748074e6f42c0ce6ae',
+  request_id: 'req_16d05c958c674303b3bb7e6b51a49044',
   error: {
     message: 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.',
     type: 'insufficient_quota',
