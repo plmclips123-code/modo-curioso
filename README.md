@@ -14,9 +14,7 @@ Canal de YouTube Shorts + Instagram Reels automatizado. Todos los dias se genera
 
 - `OPENAI_API_KEY`: clave de OpenAI (guion).
 - `OPENAI_MODEL`: modelo (opcional, default gpt-4o-mini).
-- `AZURE_SPEECH_KEY`: clave de Azure Speech (voz).
-- `AZURE_SPEECH_REGION`: region de Azure Speech (ej: eastus).
-- `AZURE_SPEECH_VOICE`: voz (opcional, default es-AR-ElenaNeural).
+- Voz (TTS): gratis con edge-tts (Microsoft Edge). No requiere secret. Opcional: `EDGE_TTS_VOICE` (default `es-AR-ElenaNeural`).
 - `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`: OAuth de YouTube Data API.
 - `IG_USER_ID`, `IG_ACCESS_TOKEN`: Instagram Graph API.
 - `MAIL_USER`, `MAIL_APP_PASSWORD`, `MAIL_TO`: SMTP (Gmail) para avisos.
