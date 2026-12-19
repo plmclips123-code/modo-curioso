@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { sintetizarVoz } from "./lib/tts.mjs";
 
@@ -27,7 +28,7 @@ writeFileSync(`${folder}/tiempos.json`, JSON.stringify(tiempos, null, 2));
 
 const listFile = `${folder}/concat.txt`;
 let content = "";
-for (const w of concatList) content += `file '${w.replace(/'/g, "'\\''")}'\n`;
+for (const w of concatList) content += `file '${resolve(w).replace(/\\/g, "/").replace(/'/g, "'\\''")}'\n`;
 writeFileSync(listFile, content);
 execFileSync("ffmpeg", ["-y", "-f", "concat", "-safe", "0", "-i", listFile, "-c:a", "pcm_s16le", `${folder}/voz.wav`], { stdio: "inherit" });
 

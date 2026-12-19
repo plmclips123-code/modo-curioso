@@ -1,18 +1,29 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { resolve, join } from "node:path";
 
 const folder = process.argv[2];
 if (!folder) { console.error("Uso: node scripts/render.mjs <carpeta>"); process.exit(1); }
-const guion = JSON.parse(readFileSync(`${folder}/guion.json`, "utf8"));
+const absFolder = resolve(folder);
+const guion = JSON.parse(readFileSync(join(absFolder, "guion.json"), "utf8"));
 
 const props = { scenes: guion.escenas };
-writeFileSync(`${folder}/props.json`, JSON.stringify(props));
+const propsPath = join(absFolder, "props.json");
+writeFileSync(propsPath, JSON.stringify(props));
 
-const outSilent = `${folder}/video_silencio.mp4`;
-execFileSync("npx", ["remotion", "render", "animacion/src/index.ts", "Short", outSilent, `--props=${folder}/props.json`], {
+const outSilent = join(absFolder, "video_silencio.mp4");
+const animDir = resolve("animacion");
+const cli = join(animDir, "node_modules", "@remotion", "cli", "remotion-cli.js");
+if (!existsSync(cli)) throw new Error("Falta Remotion en animacion/node_modules (ejecuta npm install en animacion)");
+
+execFileSync("node", [cli, "render", "src/index.ts", "Short", outSilent, `--props=${propsPath}`], {
   stdio: "inherit",
-  cwd: process.cwd(),
+  cwd: animDir,
 });
 
-execFileSync("ffmpeg", ["-y", "-i", outSilent, "-i", `${folder}/voz.wav`, "-c:v", "copy", "-c:a", "aac", "-shortest", `${folder}/video.mp4`], { stdio: "inherit" });
-console.log("OK", `${folder}/video.mp4`);
+execFileSync(
+  "ffmpeg",
+  ["-y", "-i", outSilent, "-i", join(absFolder, "voz.wav"), "-c:v", "copy", "-c:a", "aac", "-shortest", join(absFolder, "video.mp4")],
+  { stdio: "inherit" }
+);
+console.log("OK", join(absFolder, "video.mp4"));
