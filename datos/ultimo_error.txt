@@ -1,7 +1,0 @@
-Modo: publicar
-Hechos: (ninguno)
-Fallos:
-Dormir 8 horas seguidas es lo natural:
-IG contenedor: {"error":{"message":"API access blocked.","code":200,"type":"OAuthException","error_subcode":5258005,"fbtrace_id":"AhIctI5UToNzLX7tXBVxfzX"}}
-YouTube: eiQ0GkNN1OQ
-Fallo scripts/subir.mjs (codigo 1)
