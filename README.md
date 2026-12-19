@@ -24,4 +24,11 @@ Canal de YouTube Shorts + Instagram Reels automatizado. Todos los dias se genera
 
 ## Modo borrador
 
-El workflow acepta `modo` (borrador o publicar). En borrador sube los videos como privados y no publica en Instagram.
+El workflow acepta `modo` (borrador o publicar). En borrador sube los videos como privados y no publica en Instagram. El workflow `diario` (cron) publica automaticamente; el `preparar` arranca en borrador.
+
+## Problemas frecuentes
+
+- `invalid_grant` / `Token has been expired or revoked` al subir a YouTube: el refresh token vencio o fue revocado. Genera uno nuevo con `node scripts/obtener_refresh_token.mjs <client_id> <client_secret>` y actualiza `YT_REFRESH_TOKEN`. Si la app de Google Cloud esta en modo Prueba, el token dura 7 dias; pasala a Produccion (Publicar app) para que no venza.
+- `Username and Password not accepted` en Gmail: `MAIL_APP_PASSWORD` tiene que ser una Contrasena de aplicacion de Gmail (16 caracteres, sin espacios) y la cuenta necesita verificacion en 2 pasos. No sirve tu contrasena normal.
+- `La IA no respondio bien en ningun proveedor`: revisa que `GEMINI_API_KEY` o `GROQ_API_KEY` este cargada y sea valida. El sistema elige solo un modelo disponible de tu cuenta.
+- Cada fallo deja el detalle en `datos/ultimo_error.txt` y se borra cuando una corrida sale bien.
