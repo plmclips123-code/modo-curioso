@@ -9,21 +9,37 @@ const slug = tema.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40);
 const folder = `${outdir}/${slug}-${Date.now()}`;
 mkdirSync(folder, { recursive: true });
 
+const TIPOS = ["title", "regions", "scan", "timeline", "bars", "cta", "brain"];
+const str = (v) => (typeof v === "string" ? v.trim() : v == null ? "" : String(v).trim());
+
 const guion = await generarGuion(tema);
-const escenas = guion.bloques.map((b) => ({
-  id: b.id,
-  type: b.tipo,
-  duration: b.duracion,
-  title: b.titulo,
-  subtitle: b.subtitulo,
-  lines: b.lineas,
-  caption: b.caption,
-}));
+const bloques = (Array.isArray(guion.bloques) ? guion.bloques : [])
+  .filter((b) => b && typeof b === "object")
+  .slice(0, 8);
+if (bloques.length === 0) throw new Error("La IA devolvio un guion sin bloques");
+
+let titulo = str(guion.titulo) || tema;
+const escenas = bloques.map((b, i) => {
+  const tipo = str(b.tipo).toLowerCase();
+  const tituloEscena = str(b.titulo) || titulo;
+  const duracion = Number(b.duracion);
+  const lineas = Array.isArray(b.lineas) ? b.lineas.map(str).filter(Boolean).slice(0, 4) : [];
+  return {
+    id: str(b.id) || `s${i + 1}`,
+    type: TIPOS.includes(tipo) ? tipo : "title",
+    duration: Number.isFinite(duracion) && duracion > 0 ? Math.min(20, duracion) : 8,
+    title: tituloEscena,
+    subtitle: str(b.subtitulo),
+    lines: lineas,
+    caption: str(b.caption) || tituloEscena || tema,
+  };
+});
+
 writeFileSync(`${folder}/guion.json`, JSON.stringify({ tema, escenas }, null, 2));
 writeFileSync(`${folder}/meta.json`, JSON.stringify({
   tema,
-  titulo: guion.titulo,
-  duracionObjetivoSeg: guion.duracionObjetivoSeg,
+  titulo,
+  duracionObjetivoSeg: Number(guion.duracionObjetivoSeg) || 45,
   categoria,
 }, null, 2));
 

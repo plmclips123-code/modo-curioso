@@ -1,11 +1,15 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 
 const temas = JSON.parse(readFileSync("datos/temas.json", "utf8"));
 const usados = JSON.parse(readFileSync("datos/temas_usados.json", "utf8"));
-const usadosSet = new Set(usados.usados.map((u) => u.id));
+const usadosSet = new Set((usados.usados || []).map((u) => u.id));
 const disponibles = temas.filter((t) => !usadosSet.has(t.id));
 
 const cantidad = parseInt(process.argv[2] || "1", 10);
+if (disponibles.length === 0) {
+  console.error("No quedan temas sin usar en datos/temas.json. Agrega temas nuevos.");
+  process.exit(1);
+}
 const elegidos = [];
 const categorias = new Set();
 for (const t of disponibles) {
@@ -22,7 +26,5 @@ if (elegidos.length < cantidad) {
   }
 }
 
-for (const t of elegidos) usados.usados.push({ id: t.id, fecha: new Date().toISOString() });
-writeFileSync("datos/temas_usados.json", JSON.stringify(usados, null, 2) + "\n");
-
+// Los temas se marcan como usados en pipeline.mjs solo cuando el video sale bien.
 console.log(JSON.stringify(elegidos));

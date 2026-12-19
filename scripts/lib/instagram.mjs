@@ -20,13 +20,17 @@ export async function subirInstagram(videoUrl, caption) {
   if (!createData.id) throw new Error("IG contenedor: " + JSON.stringify(createData));
   const containerId = createData.id;
 
+  let terminado = false;
+  let ultimoEstado = "";
   for (let i = 0; i < 60; i++) {
     const st = await fetch(`${BASE}/${containerId}?fields=status_code&access_token=${token}`);
     const sd = await st.json();
-    if (sd.status_code === "FINISHED") break;
+    ultimoEstado = sd.status_code || ultimoEstado;
+    if (sd.status_code === "FINISHED") { terminado = true; break; }
     if (sd.status_code === "ERROR") throw new Error("IG procesamiento: " + JSON.stringify(sd));
     await new Promise((r) => setTimeout(r, 5000));
   }
+  if (!terminado) throw new Error(`IG: el video no termino de procesarse (estado: ${ultimoEstado || "desconocido"})`);
 
   const pubRes = await fetch(`${BASE}/${userId}/media_publish`, {
     method: "POST",

@@ -1,52 +1,233 @@
 import OpenAI from "openai";
 
-function crearCliente() {
-  if (process.env.GEMINI_API_KEY) {
-    return {
-      client: new OpenAI({
-        apiKey: process.env.GEMINI_API_KEY,
-        baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
-      }),
-      model: process.env.OPENAI_MODEL || "gemini-2.5-flash",
-    };
+const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai/";
+const GROQ_BASE = "https://api.groq.com/openai/v1";
+
+function dormir(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+function proveedores() {
+  const lista = [];
+  const modeloForzado = (process.env.OPENAI_MODEL || "").trim();
+  if ((process.env.GEMINI_API_KEY || "").trim()) {
+    lista.push({
+      nombre: "Gemini",
+      apiKey: process.env.GEMINI_API_KEY.trim(),
+      baseURL: GEMINI_BASE,
+      kind: "gemini",
+      modeloForzado,
+    });
   }
-  if (process.env.GROQ_API_KEY) {
-    return {
-      client: new OpenAI({
-        apiKey: process.env.GROQ_API_KEY,
-        baseURL: "https://api.groq.com/openai/v1",
-      }),
-      model: process.env.OPENAI_MODEL || "llama-3.3-70b-versatile",
-    };
+  if ((process.env.GROQ_API_KEY || "").trim()) {
+    lista.push({
+      nombre: "Groq",
+      apiKey: process.env.GROQ_API_KEY.trim(),
+      baseURL: GROQ_BASE,
+      kind: "groq",
+      modeloForzado,
+    });
   }
-  if (process.env.OPENAI_API_KEY) {
-    return {
-      client: new OpenAI({
-        apiKey: process.env.OPENAI_API_KEY,
-        ...(process.env.OPENAI_BASE_URL ? { baseURL: process.env.OPENAI_BASE_URL } : {}),
-      }),
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-    };
+  if ((process.env.OPENAI_API_KEY || "").trim()) {
+    lista.push({
+      nombre: "OpenAI",
+      apiKey: process.env.OPENAI_API_KEY.trim(),
+      baseURL: (process.env.OPENAI_BASE_URL || "").trim() || undefined,
+      kind: "openai",
+      modeloForzado,
+    });
   }
-  throw new Error("Falta clave de IA: configura GEMINI_API_KEY o GROQ_API_KEY (gratis) u OPENAI_API_KEY");
+  if (lista.length === 0) {
+    throw new Error(
+      "Falta clave de IA: configurá GEMINI_API_KEY o GROQ_API_KEY (gratis) u OPENAI_API_KEY"
+    );
+  }
+  return lista;
+}
+
+async function listarModelos(p) {
+  const base = (p.baseURL || "https://api.openai.com/v1").replace(/\/+$/, "");
+  try {
+    const res = await fetch(`${base}/models`, {
+      headers: { Authorization: `Bearer ${p.apiKey}` },
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    const lista = Array.isArray(data?.data) ? data.data : [];
+    return lista
+      .map((m) => String(m?.id || "").replace(/^models\//, ""))
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+function versionDe(nombre) {
+  const m = nombre.match(/(\d+)(?:[.-](\d+))?/);
+  if (!m) return 0;
+  return parseInt(m[1], 10) * 100 + parseInt(m[2] || "0", 10);
+}
+
+function modelosGemini(disponibles, forzado) {
+  const candidatos = [];
+  const agregar = (m) => {
+    if (m && !candidatos.includes(m)) candidatos.push(m);
+  };
+  agregar(forzado);
+  const utiles = disponibles.filter(
+    (m) =>
+      /gemini/i.test(m) &&
+      !/embed|image|tts|audio|live|realtime|aqa|learnlm|computer-use|robotics/i.test(m)
+  );
+  const flash = utiles.filter((m) => /flash/i.test(m));
+  const ordenar = (arr) =>
+    [...arr].sort((a, b) => {
+      const pa = /preview|exp/i.test(a) ? 1 : 0;
+      const pb = /preview|exp/i.test(b) ? 1 : 0;
+      if (pa !== pb) return pa - pb;
+      return versionDe(b) - versionDe(a);
+    });
+  for (const m of ordenar(flash)) agregar(m);
+  for (const m of ordenar(utiles)) agregar(m);
+  for (const m of [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
+  ]) {
+    agregar(m);
+  }
+  return candidatos;
+}
+
+function modelosGroq(disponibles, forzado) {
+  const candidatos = [];
+  const agregar = (m) => {
+    if (m && !candidatos.includes(m)) candidatos.push(m);
+  };
+  agregar(forzado);
+  for (const m of ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "llama-3.1-8b-instant"]) {
+    agregar(m);
+  }
+  const utiles = disponibles.filter(
+    (m) => !/whisper|tts|guard|embed|vision-preview/i.test(m)
+  );
+  for (const m of utiles) {
+    if (/llama|gpt-oss|qwen|kimi|deepseek/i.test(m)) agregar(m);
+  }
+  return candidatos;
+}
+
+function modelosOpenAI(disponibles, forzado, baseURL) {
+  const candidatos = [];
+  const agregar = (m) => {
+    if (m && !candidatos.includes(m)) candidatos.push(m);
+  };
+  agregar(forzado);
+  const esOficial = !baseURL || /api\.openai\.com/i.test(baseURL);
+  if (esOficial) agregar("gpt-4o-mini");
+  for (const m of disponibles) {
+    if (/^(gpt-|o\d|chatgpt-)/i.test(m) && !/audio|realtime|image|tts|embed|search/i.test(m)) {
+      agregar(m);
+    }
+  }
+  return candidatos;
+}
+
+function extraerJson(txt) {
+  let t = String(txt || "").trim();
+  t = t.replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+  const i = t.indexOf("{");
+  const j = t.lastIndexOf("}");
+  if (i >= 0 && j > i) t = t.slice(i, j + 1);
+  return JSON.parse(t);
+}
+
+function esErrorTransitorio(err) {
+  const status = err?.status;
+  if (status === 429 || status === 408 || (status >= 500 && status < 600)) return true;
+  const msg = String(err?.message || "");
+  return /ECONNRESET|ETIMEDOUT|ENOTFOUND|socket|fetch failed|network/i.test(msg);
+}
+
+function esErrorDeModelo(err) {
+  const status = err?.status;
+  const msg = String(err?.message || "").toLowerCase();
+  if (status === 404) return true;
+  if (status === 400 && /model|not found|not supported|unsupported|invalid argument/i.test(msg)) return true;
+  return false;
 }
 
 export async function generarGuion(tema) {
-  const { client, model } = crearCliente();
-  const sys = "Sos guionista de YouTube Shorts en espanol rioplatense (Argentina). Tu trabajo: desmentir mitos del tipo cosas que crees que sabes y no. Responde SOLO con JSON valido, sin markdown, con esta forma: {\"titulo\":\"titulo corto\",\"duracionObjetivoSeg\":45,\"bloques\":[{\"id\":\"s1\",\"tipo\":\"title\",\"duracion\":6,\"titulo\":\"TEXTO EN PANTALLA\",\"subtitulo\":\"MENTIRA\",\"caption\":\"frase que lee la voz\"}]}. Tipos permitidos: title, regions, scan, timeline, bars, cta, brain. Reglas: 5 a 7 bloques, duracion total entre 40 y 55 segundos, frases cortas, tono directo, datos correctos y verificables. El caption es lo que la voz lee en voz alta para ese bloque.";
-  const res = await client.chat.completions.create({
-    model,
-    temperature: 0.7,
-    response_format: { type: "json_object" },
-    messages: [
-      { role: "system", content: sys },
-      { role: "user", content: `Tema del Short: ${tema}` },
-    ],
-  });
-  let txt = res.choices?.[0]?.message?.content || "{}";
-  txt = txt.trim().replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
-  let data;
-  try { data = JSON.parse(txt); } catch (e) { throw new Error("La IA no devolvio JSON valido: " + txt.slice(0, 200)); }
-  if (!data.bloques || !Array.isArray(data.bloques)) throw new Error("Guion sin bloques");
-  return data;
+  const sys =
+    'Sos guionista de YouTube Shorts en espanol rioplatense (Argentina). Tu trabajo: desmentir mitos del tipo "cosas que crees que sabes y no". Responde SOLO con JSON valido, sin markdown, con esta forma: {"titulo":"titulo corto","duracionObjetivoSeg":45,"bloques":[{"id":"s1","tipo":"title","duracion":6,"titulo":"TEXTO EN PANTALLA","subtitulo":"MENTIRA","caption":"frase que lee la voz"}]}. Tipos permitidos: title, regions, scan, timeline, bars, cta, brain. Reglas: 5 a 7 bloques, duracion total entre 40 y 55 segundos, frases cortas, tono directo, datos correctos y verificables. El caption es lo que la voz lee en voz alta para ese bloque. No uses comillas triples ni texto fuera del JSON.';
+
+  const errores = [];
+
+  for (const p of proveedores()) {
+    let client;
+    try {
+      client = new OpenAI({ apiKey: p.apiKey, ...(p.baseURL ? { baseURL: p.baseURL } : {}) });
+    } catch (e) {
+      errores.push(`${p.nombre}: ${e?.message || e}`);
+      continue;
+    }
+
+    const disponibles = await listarModelos(p);
+    let candidatos;
+    if (p.kind === "gemini") candidatos = modelosGemini(disponibles, p.modeloForzado);
+    else if (p.kind === "groq") candidatos = modelosGroq(disponibles, p.modeloForzado);
+    else candidatos = modelosOpenAI(disponibles, p.modeloForzado, p.baseURL);
+
+    for (const model of candidatos) {
+      let pasarAlSiguienteProveedor = false;
+      let texto = null;
+
+      for (let intento = 0; intento < 3; intento++) {
+        try {
+          const res = await client.chat.completions.create({
+            model,
+            messages: [
+              { role: "system", content: sys },
+              { role: "user", content: `Tema del Short: ${tema}` },
+            ],
+          });
+          texto = res.choices?.[0]?.message?.content || "";
+          break;
+        } catch (e) {
+          if (esErrorDeModelo(e)) {
+            errores.push(`${p.nombre}/${model}: ${e?.status} modelo no disponible`);
+            break;
+          }
+          if (esErrorTransitorio(e) && intento < 2) {
+            await dormir(4000 * (intento + 1) * (intento + 1));
+            continue;
+          }
+          errores.push(`${p.nombre}/${model}: ${e?.status || ""} ${e?.message || e}`.trim());
+          if (e?.status === 401 || e?.status === 403) pasarAlSiguienteProveedor = true;
+          if (!esErrorTransitorio(e) && !esErrorDeModelo(e)) pasarAlSiguienteProveedor = true;
+          texto = null;
+          break;
+        }
+      }
+
+      if (texto === null) {
+        if (pasarAlSiguienteProveedor) break;
+        continue;
+      }
+
+      try {
+        const data = extraerJson(texto);
+        if (!data || !Array.isArray(data.bloques) || data.bloques.length === 0) {
+          throw new Error("guion sin bloques");
+        }
+        return data;
+      } catch (e) {
+        errores.push(`${p.nombre}/${model}: respuesta invalida (${e?.message || e})`);
+        continue;
+      }
+    }
+  }
+
+  throw new Error("La IA no respondio bien en ningun proveedor:\n" + errores.join("\n"));
 }

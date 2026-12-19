@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { resolve, join } from "node:path";
+import os from "node:os";
 
 const folder = process.argv[2];
 if (!folder) { console.error("Uso: node scripts/render.mjs <carpeta>"); process.exit(1); }
@@ -16,10 +17,14 @@ const animDir = resolve("animacion");
 const cli = join(animDir, "node_modules", "@remotion", "cli", "remotion-cli.js");
 if (!existsSync(cli)) throw new Error("Falta Remotion en animacion/node_modules (ejecuta npm install en animacion)");
 
-execFileSync("node", [cli, "render", "src/index.ts", "Short", outSilent, `--props=${propsPath}`], {
-  stdio: "inherit",
-  cwd: animDir,
-});
+const cpus = typeof os.availableParallelism === "function" ? os.availableParallelism() : os.cpus().length;
+const concurrencia = Math.max(1, Math.min(4, cpus));
+
+execFileSync(
+  "node",
+  [cli, "render", "src/index.ts", "Short", outSilent, `--props=${propsPath}`, `--concurrency=${concurrencia}`],
+  { stdio: "inherit", cwd: animDir }
+);
 
 execFileSync(
   "ffmpeg",
