@@ -1,141 +1,63 @@
 Modo: borrador
+Hechos: (ninguno)
 Fallos:
-Los zurdos son mas creativos:
-file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50
-            return new NotFoundError(status, error, message, headers);
-                   ^
-
-NotFoundError: 404 status code (no body)
-    at APIError.generate (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50:20)
-    at OpenAI.makeStatusError (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:295:25)
-    at OpenAI.makeRequest (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:339:30)
-    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-    at async generarGuion (file:///home/runner/work/modo-curioso/modo-curioso/scripts/lib/llm.mjs:37:15)
-    at async file:///home/runner/work/modo-curioso/modo-curioso/scripts/guion.mjs:12:15 {
-  status: 404,
-  headers: {
-    'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
-    'content-encoding': 'gzip',
-    'content-type': 'application/json; charset=UTF-8',
-    date: 'Sat, 19 Dec 2026 10:25:16 GMT',
-    server: 'scaffolding on HTTPServer2',
-    'server-timing': 'gfet4t7; dur=69',
-    'transfer-encoding': 'chunked',
-    vary: 'Origin, X-Origin, Referer',
-    'x-content-type-options': 'nosniff',
-    'x-frame-options': 'SAMEORIGIN',
-    'x-xss-protection': '0'
+El alcohol mata neuronas:
+headers: [Object],
+      paramsSerializer: [Function: paramsSerializer],
+      body: '<<REDACTED> - See `errorRedactor` option in `gaxios` for configuration>.',
+      validateStatus: [Function: validateStatus],
+      responseType: 'unknown',
+      errorRedactor: [Function: defaultErrorRedactor]
+    },
+    data: {
+      error: 'invalid_grant',
+      error_description: 'Token has been expired or revoked.'
+    },
+    headers: {
+      'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
+      'cache-control': 'no-cache, no-store, max-age=0, must-revalidate',
+      'content-encoding': 'gzip',
+      'content-type': 'application/json; charset=utf-8',
+      date: 'Sat, 19 Dec 2026 14:11:44 GMT',
+      expires: 'Mon, 01 Jan 1990 00:00:00 GMT',
+      pragma: 'no-cache',
+      server: 'scaffolding on HTTPServer2',
+      'transfer-encoding': 'chunked',
+      vary: 'Origin, X-Origin, Referer',
+      'x-content-type-options': 'nosniff',
+      'x-frame-options': 'SAMEORIGIN',
+      'x-xss-protection': '0'
+    },
+    status: 400,
+    statusText: 'Bad Request',
+    request: { responseURL: 'https://oauth2.googleapis.com/token' }
   },
-  request_id: undefined,
   error: undefined,
-  code: undefined,
-  param: undefined,
-  type: undefined
+  status: 400,
+  [Symbol(gaxios-gaxios-error)]: '6.7.1'
+}
+/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:809
+            err = new Error(message);
+                  ^
+
+Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-951def4ca31sm132769985a.15 - gsmtp
+    at SMTPConnection._formatError (/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:809:19)
+    at SMTPConnection._actionAUTHComplete (/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:1588:34)
+    at SMTPConnection.<anonymous> (/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:556:26)
+    at SMTPConnection._processResponse (/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:993:20)
+    at SMTPConnection._onData (/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:774:14)
+    at SMTPConnection._onSocketData (/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:195:44)
+    at TLSSocket.emit (node:events:524:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5) {
+  code: 'EAUTH',
+  response: '535-5.7.8 Username and Password not accepted. For more information, go to\n' +
+    '535 5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-951def4ca31sm132769985a.15 - gsmtp',
+  responseCode: 535,
+  command: 'AUTH PLAIN'
 }
 
 Node.js v20.20.2
-Command failed: node scripts/guion.mjs Los zurdos son mas creativos output cerebro
-file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50
-            return new NotFoundError(status, error, message, headers);
-                   ^
-
-NotFoundError: 404 status code (no body)
-    at APIError.generate (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50:20)
-    at OpenAI.makeStatusError (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:295:25)
-    at OpenAI.makeRequest (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:339:30)
-    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-    at async generarGuion (file:///home/runner/work/modo-curioso/modo-curioso/scripts/lib/llm.mjs:37:15)
-    at async file:///home/runner/work/modo-curioso/modo-curioso/scripts/guion.mjs:12:15 {
-  status: 404,
-  headers: {
-    'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
-    'content-encoding': 'gzip',
-    'content-type': 'application/json; charset=UTF-8',
-    date: 'Sat, 19 Dec 2026 10:25:16 GMT',
-    server: 'scaffolding on HTTPServer2',
-    'server-timing': 'gfet4t7; dur=69',
-    'transfer-encoding': 'chunked',
-    vary: 'Origin, X-Origin, Referer',
-    'x-content-type-options': 'nosniff',
-    'x-frame-options': 'SAMEORIGIN',
-    'x-xss-protection': '0'
-  },
-  request_id: undefined,
-  error: undefined,
-  code: undefined,
-  param: undefined,
-  type: undefined
-}
-
-Node.js v20.20.2
-
-
-Los peces tienen memoria de 3 segundos:
-//home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50
-            return new NotFoundError(status, error, message, headers);
-                   ^
-
-NotFoundError: 404 status code (no body)
-    at APIError.generate (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50:20)
-    at OpenAI.makeStatusError (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:295:25)
-    at OpenAI.makeRequest (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:339:30)
-    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-    at async generarGuion (file:///home/runner/work/modo-curioso/modo-curioso/scripts/lib/llm.mjs:37:15)
-    at async file:///home/runner/work/modo-curioso/modo-curioso/scripts/guion.mjs:12:15 {
-  status: 404,
-  headers: {
-    'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
-    'content-encoding': 'gzip',
-    'content-type': 'application/json; charset=UTF-8',
-    date: 'Sat, 19 Dec 2026 10:25:16 GMT',
-    server: 'scaffolding on HTTPServer2',
-    'server-timing': 'gfet4t7; dur=77',
-    'transfer-encoding': 'chunked',
-    vary: 'Origin, X-Origin, Referer',
-    'x-content-type-options': 'nosniff',
-    'x-frame-options': 'SAMEORIGIN',
-    'x-xss-protection': '0'
-  },
-  request_id: undefined,
-  error: undefined,
-  code: undefined,
-  param: undefined,
-  type: undefined
-}
-
-Node.js v20.20.2
-Command failed: node scripts/guion.mjs Los peces tienen memoria de 3 segundos output animales
-file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50
-            return new NotFoundError(status, error, message, headers);
-                   ^
-
-NotFoundError: 404 status code (no body)
-    at APIError.generate (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50:20)
-    at OpenAI.makeStatusError (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:295:25)
-    at OpenAI.makeRequest (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:339:30)
-    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-    at async generarGuion (file:///home/runner/work/modo-curioso/modo-curioso/scripts/lib/llm.mjs:37:15)
-    at async file:///home/runner/work/modo-curioso/modo-curioso/scripts/guion.mjs:12:15 {
-  status: 404,
-  headers: {
-    'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
-    'content-encoding': 'gzip',
-    'content-type': 'application/json; charset=UTF-8',
-    date: 'Sat, 19 Dec 2026 10:25:16 GMT',
-    server: 'scaffolding on HTTPServer2',
-    'server-timing': 'gfet4t7; dur=77',
-    'transfer-encoding': 'chunked',
-    vary: 'Origin, X-Origin, Referer',
-    'x-content-type-options': 'nosniff',
-    'x-frame-options': 'SAMEORIGIN',
-    'x-xss-protection': '0'
-  },
-  request_id: undefined,
-  error: undefined,
-  code: undefined,
-  param: undefined,
-  type: undefined
-}
-
-Node.js v20.20.2
-
+Fallo scripts/subir.mjs (codigo 1)
