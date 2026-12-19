@@ -1,65 +1,70 @@
 Modo: borrador
 Fallos:
-Los humanos usan solo 3 sentidos:
-ncludeSubDomains; preload',
-    vary: 'Origin',
-    'x-content-type-options': 'nosniff',
-    'x-openai-proxy-wasm': 'v0.1',
-    'x-request-id': 'req_16d05c958c674303b3bb7e6b51a49044'
-  },
-  request_id: 'req_16d05c958c674303b3bb7e6b51a49044',
-  error: {
-    message: 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.',
-    type: 'insufficient_quota',
-    param: null,
-    code: 'credit_balance_exhausted'
-  },
-  code: 'credit_balance_exhausted',
-  param: null,
-  type: 'insufficient_quota'
-}
-
-Node.js v20.20.2
-Command failed: node scripts/guion.mjs Los humanos usan solo 3 sentidos output cerebro
-file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:59
-            return new RateLimitError(status, error, message, headers);
+La memoria es como un video que se reproduce:
+e/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50
+            return new NotFoundError(status, error, message, headers);
                    ^
 
-RateLimitError: 429 You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
-    at APIError.generate (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:59:20)
+NotFoundError: 404 status code (no body)
+    at APIError.generate (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50:20)
     at OpenAI.makeStatusError (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:295:25)
     at OpenAI.makeRequest (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:339:30)
     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
     at async generarGuion (file:///home/runner/work/modo-curioso/modo-curioso/scripts/lib/llm.mjs:37:15)
     at async file:///home/runner/work/modo-curioso/modo-curioso/scripts/guion.mjs:12:15 {
-  status: 429,
+  status: 404,
   headers: {
-    'access-control-expose-headers': 'CF-Ray, CF-Ray',
-    'alt-svc': 'h3=":443"; ma=86400',
-    'cf-cache-status': 'DYNAMIC',
-    'cf-ray': 'a6c3ecf55f161fd1-IAD',
-    connection: 'keep-alive',
-    'content-length': '283',
-    'content-type': 'application/json; charset=utf-8',
-    date: 'Sat, 19 Dec 2026 05:14:46 GMT',
-    server: 'cloudflare',
-    'set-cookie': '__cf_bm=bdn9G2IJRMdVbGkzdvB0bYBmvcnsIiEdLIVSa4rXCRY-1797657285.9728835-1.0.1.1-8rnUdf3G6rWmpYo7B56To.S6GeqLKG0Yz8BSxCrhqSCMCKoc8Jand1FzbdUlQC2N2h9Qkwk_N1NNYS.Xzk29QHyktVIrrEPJrLtQ7ktiSoWcVB..4cCn4bRV_eeWJe8b; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com; Expires=Sat, 19 Dec 2026 05:44:46 GMT',
-    'strict-transport-security': 'max-age=31536000; includeSubDomains; preload',
-    vary: 'Origin',
+    'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
+    'content-encoding': 'gzip',
+    'content-type': 'application/json; charset=UTF-8',
+    date: 'Sat, 19 Dec 2026 05:20:27 GMT',
+    server: 'scaffolding on HTTPServer2',
+    'server-timing': 'gfet4t7; dur=71',
+    'transfer-encoding': 'chunked',
+    vary: 'Origin, X-Origin, Referer',
     'x-content-type-options': 'nosniff',
-    'x-openai-proxy-wasm': 'v0.1',
-    'x-request-id': 'req_16d05c958c674303b3bb7e6b51a49044'
+    'x-frame-options': 'SAMEORIGIN',
+    'x-xss-protection': '0'
   },
-  request_id: 'req_16d05c958c674303b3bb7e6b51a49044',
-  error: {
-    message: 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.',
-    type: 'insufficient_quota',
-    param: null,
-    code: 'credit_balance_exhausted'
+  request_id: undefined,
+  error: undefined,
+  code: undefined,
+  param: undefined,
+  type: undefined
+}
+
+Node.js v20.20.2
+Command failed: node scripts/guion.mjs La memoria es como un video que se reproduce output cerebro
+file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50
+            return new NotFoundError(status, error, message, headers);
+                   ^
+
+NotFoundError: 404 status code (no body)
+    at APIError.generate (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50:20)
+    at OpenAI.makeStatusError (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:295:25)
+    at OpenAI.makeRequest (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:339:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async generarGuion (file:///home/runner/work/modo-curioso/modo-curioso/scripts/lib/llm.mjs:37:15)
+    at async file:///home/runner/work/modo-curioso/modo-curioso/scripts/guion.mjs:12:15 {
+  status: 404,
+  headers: {
+    'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
+    'content-encoding': 'gzip',
+    'content-type': 'application/json; charset=UTF-8',
+    date: 'Sat, 19 Dec 2026 05:20:27 GMT',
+    server: 'scaffolding on HTTPServer2',
+    'server-timing': 'gfet4t7; dur=71',
+    'transfer-encoding': 'chunked',
+    vary: 'Origin, X-Origin, Referer',
+    'x-content-type-options': 'nosniff',
+    'x-frame-options': 'SAMEORIGIN',
+    'x-xss-protection': '0'
   },
-  code: 'credit_balance_exhausted',
-  param: null,
-  type: 'insufficient_quota'
+  request_id: undefined,
+  error: undefined,
+  code: undefined,
+  param: undefined,
+  type: undefined
 }
 
 Node.js v20.20.2
