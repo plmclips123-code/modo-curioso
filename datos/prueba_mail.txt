@@ -1,4 +1,0 @@
-MAIL_USER=al***@gmail.com
-MAIL_TO=al***@gmail.com
-LARGO_PASSWORD=16
-OK: mail enviado
