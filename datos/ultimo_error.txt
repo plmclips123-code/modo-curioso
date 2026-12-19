@@ -1,0 +1,18 @@
+Modo: publicar
+Hechos: (ninguno)
+Fallos:
+Los toros se enojan con el color rojo:
+TikTok fallo: Faltan TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET o TIKTOK_REFRESH_TOKEN
+Faltan TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET o TIKTOK_REFRESH_TOKEN
+
+PISTA: TikTok rechazo la publicacion. Revisa TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET y TIKTOK_REFRESH_TOKEN. La app debe tener aprobado el scope video.publish (en modo sandbox solo publica como SELF_ONLY). Genera un token nuevo con: node scripts/obtener_refresh_token_tiktok.mjs <client_key> <client_secret>.
+YouTube: zLPTWm6pMtA
+Fallo scripts/subir.mjs (codigo 1)
+
+El sol es amarillo:
+TikTok fallo: Faltan TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET o TIKTOK_REFRESH_TOKEN
+Faltan TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET o TIKTOK_REFRESH_TOKEN
+
+PISTA: TikTok rechazo la publicacion. Revisa TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET y TIKTOK_REFRESH_TOKEN. La app debe tener aprobado el scope video.publish (en modo sandbox solo publica como SELF_ONLY). Genera un token nuevo con: node scripts/obtener_refresh_token_tiktok.mjs <client_key> <client_secret>.
+YouTube: mZVZyPoutss
+Fallo scripts/subir.mjs (codigo 1)
