@@ -13,7 +13,7 @@ Canal de YouTube Shorts + Instagram Reels automatizado. Todos los dias se genera
 ## Secrets necesarios (GitHub -> Settings -> Secrets and variables -> Actions)
 
 - Guion (IA): elegir UNA clave gratis, sin tarjeta:
-  - `GEMINI_API_KEY`: clave de Google AI Studio (https://aistudio.google.com/apikey). Default del modelo: `gemini-2.5-flash`.
+  - `GEMINI_API_KEY`: clave de Google AI Studio (https://aistudio.google.com/apikey). El modelo se elige solo entre los disponibles para tu clave (por ejemplo `gemini-3.8-flash` o `gemini-3.5-flash-lite`).
   - `GROQ_API_KEY`: clave de Groq (https://console.groq.com/keys). Default del modelo: `llama-3.3-70b-versatile`.
   - `OPENAI_API_KEY`: clave de OpenAI (pago).
 - `OPENAI_MODEL`: modelo (opcional). `OPENAI_BASE_URL`: solo si usas OpenAI compatible (opcional).
