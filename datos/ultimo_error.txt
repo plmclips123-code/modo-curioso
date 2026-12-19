@@ -2,62 +2,9 @@ Modo: borrador
 Hechos: (ninguno)
 Fallos:
 El alcohol mata neuronas:
-headers: [Object],
-      paramsSerializer: [Function: paramsSerializer],
-      body: '<<REDACTED> - See `errorRedactor` option in `gaxios` for configuration>.',
-      validateStatus: [Function: validateStatus],
-      responseType: 'unknown',
-      errorRedactor: [Function: defaultErrorRedactor]
-    },
-    data: {
-      error: 'invalid_grant',
-      error_description: 'Token has been expired or revoked.'
-    },
-    headers: {
-      'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
-      'cache-control': 'no-cache, no-store, max-age=0, must-revalidate',
-      'content-encoding': 'gzip',
-      'content-type': 'application/json; charset=utf-8',
-      date: 'Sat, 19 Dec 2026 14:11:44 GMT',
-      expires: 'Mon, 01 Jan 1990 00:00:00 GMT',
-      pragma: 'no-cache',
-      server: 'scaffolding on HTTPServer2',
-      'transfer-encoding': 'chunked',
-      vary: 'Origin, X-Origin, Referer',
-      'x-content-type-options': 'nosniff',
-      'x-frame-options': 'SAMEORIGIN',
-      'x-xss-protection': '0'
-    },
-    status: 400,
-    statusText: 'Bad Request',
-    request: { responseURL: 'https://oauth2.googleapis.com/token' }
-  },
-  error: undefined,
-  status: 400,
-  [Symbol(gaxios-gaxios-error)]: '6.7.1'
-}
-/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:809
-            err = new Error(message);
-                  ^
+Token has been expired or revoked.
 
-Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
-535 5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-951def4ca31sm132769985a.15 - gsmtp
-    at SMTPConnection._formatError (/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:809:19)
-    at SMTPConnection._actionAUTHComplete (/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:1588:34)
-    at SMTPConnection.<anonymous> (/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:556:26)
-    at SMTPConnection._processResponse (/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:993:20)
-    at SMTPConnection._onData (/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:774:14)
-    at SMTPConnection._onSocketData (/home/runner/work/modo-curioso/modo-curioso/node_modules/nodemailer/lib/smtp-connection/index.js:195:44)
-    at TLSSocket.emit (node:events:524:28)
-    at addChunk (node:internal/streams/readable:561:12)
-    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
-    at Readable.push (node:internal/streams/readable:392:5) {
-  code: 'EAUTH',
-  response: '535-5.7.8 Username and Password not accepted. For more information, go to\n' +
-    '535 5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-951def4ca31sm132769985a.15 - gsmtp',
-  responseCode: 535,
-  command: 'AUTH PLAIN'
-}
-
-Node.js v20.20.2
+PISTA: El token de YouTube vencio o fue revocado. Genera uno nuevo con: node scripts/obtener_refresh_token.mjs <client_id> <client_secret> y actualiza el secret YT_REFRESH_TOKEN. Si la app de Google Cloud esta en modo Prueba, el token vence a los 7 dias: pasala a Produccion (Publicar app) para que no venza.
+No se pudo enviar el mail: Gmail rechazo el inicio de sesion: revisa MAIL_USER y MAIL_APP_PASSWORD (debe ser una Contrasena de aplicacion de 16 caracteres). Detalle: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials 41be03b00d2f7-ce41d12a258sm1642817a12.8 - gsmtp
 Fallo scripts/subir.mjs (codigo 1)
