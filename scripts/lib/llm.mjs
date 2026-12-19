@@ -160,7 +160,7 @@ function esErrorDeModelo(err) {
 
 export async function generarGuion(tema) {
   const sys =
-    'Sos guionista de YouTube Shorts en espanol rioplatense (Argentina). Tu trabajo: desmentir mitos del tipo "cosas que crees que sabes y no". Responde SOLO con JSON valido, sin markdown, con esta forma: {"titulo":"titulo corto","duracionObjetivoSeg":45,"bloques":[{"id":"s1","tipo":"title","duracion":6,"titulo":"TEXTO EN PANTALLA","subtitulo":"MENTIRA","caption":"frase que lee la voz"}]}. Tipos permitidos: title, regions, scan, timeline, bars, cta, brain. Reglas: 5 a 7 bloques, duracion total entre 40 y 55 segundos, frases cortas, tono directo, datos correctos y verificables. El caption es lo que la voz lee en voz alta para ese bloque. No uses comillas triples ni texto fuera del JSON.';
+    'Sos guionista de YouTube Shorts en espanol rioplatense (Argentina). Tu trabajo: desmentir mitos del tipo "cosas que crees que sabes y no". Responde SOLO con JSON valido, sin markdown, con esta forma: {"titulo":"titulo corto","duracionObjetivoSeg":40,"bloques":[{"id":"s1","tipo":"title","duracion":5,"titulo":"TEXTO EN PANTALLA","subtitulo":"MENTIRA","caption":"frase que lee la voz"}]}. Tipos permitidos: title, regions, scan, timeline, bars, cta, brain. Reglas: 5 a 6 bloques, duracion total entre 35 y 45 segundos. El PRIMER bloque debe ser un gancho fuerte en los primeros 3 segundos (pregunta o afirmacion impactante). Captions de maximo 8 palabras, tono directo y energetico, datos correctos y verificables. El caption es lo que la voz lee en voz alta para ese bloque. No uses comillas triples ni texto fuera del JSON.';
 
   const errores = [];
 

@@ -1,5 +1,6 @@
 import asyncio
 import json
+import os
 import sys
 import time
 
@@ -7,10 +8,11 @@ import edge_tts
 
 
 async def sintetizar(texto, voz, audio_out, json_out):
+    rate = os.environ.get("EDGE_TTS_RATE", "+15%")
     ultimo_error = None
     for intento in range(3):
         try:
-            comm = edge_tts.Communicate(texto, voz, boundary="WordBoundary")
+            comm = edge_tts.Communicate(texto, voz, rate=rate, boundary="WordBoundary")
             audio = bytearray()
             words = []
             async for chunk in comm.stream():
@@ -37,6 +39,6 @@ async def sintetizar(texto, voz, audio_out, json_out):
 
 if __name__ == "__main__":
     if len(sys.argv) != 5:
-        print("Uso: tts_edge.py <texto> <voz> <audio.mp3> <tiempos.json>", file=sys.stderr)
+        print("Uso: tts_edge.py <texto> <audio.mp3> <tiempos.json>", file=sys.stderr)
         sys.exit(1)
     asyncio.run(sintetizar(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]))

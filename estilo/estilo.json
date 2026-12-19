@@ -16,7 +16,7 @@
     "duracionMaxSeg": 60
   },
   "ritmo": {
-    "palabrasPorSegundo": 2.6,
-    "pausaEntreBloquesSeg": 0.4
+    "palabrasPorSegundo": 3.0,
+    "pausaEntreBloquesSeg": 0.25
   }
 }

@@ -77,9 +77,12 @@ const SceneView: React.FC<{ scene: Scene }> = ({ scene }) => {
 
       {scene.caption && (
         <div style={{
-          position: "absolute", bottom: 120, left: 60, right: 60, textAlign: "center",
-          fontSize: 40, lineHeight: 1.2, textShadow: "0 4px 12px rgba(0,0,0,0.8)",
-          opacity: interpolate(t, [0, 0.1, 0.9, 1], [0, 1, 1, 0.6], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          position: "absolute", bottom: 110, left: 40, right: 40, textAlign: "center",
+          fontSize: 46, lineHeight: 1.15, fontWeight: 900,
+          textShadow: "0 6px 16px rgba(0,0,0,0.9)",
+          background: "rgba(0,0,0,0.55)", padding: "14px 22px", borderRadius: 18,
+          transform: `scale(${interpolate(t, [0, 0.08], [0.85, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.4)) })})`,
+          opacity: interpolate(t, [0, 0.08, 0.9, 1], [0, 1, 1, 0.7], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
         }}>
           {scene.caption}
         </div>
@@ -93,7 +96,7 @@ const TitleScene: React.FC<{ scene: Scene; t: number }> = ({ scene, t }) => {
   const stampOp = interpolate(t, [0.3, 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", height: "100%", textAlign: "center", gap: 40 }}>
-      <h1 style={{ fontSize: 78, lineHeight: 1.05, margin: 0, transform: `scale(${scale})` }}>{scene.title}</h1>
+      <h1 style={{ fontSize: 92, lineHeight: 1.02, margin: 0, transform: `scale(${scale})`, textShadow: "0 8px 24px rgba(0,0,0,0.7)" }}>{scene.title}</h1>
       {scene.subtitle && (
         <div style={{
           fontSize: 120, color: C.red, transform: `rotate(-8deg) scale(${stampOp})`,
@@ -108,7 +111,7 @@ const TitleScene: React.FC<{ scene: Scene; t: number }> = ({ scene, t }) => {
 
 const BrainScene: React.FC<{ scene: Scene; t: number }> = ({ scene, t }) => (
   <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", height: "100%", textAlign: "center", gap: 30 }}>
-    <h2 style={{ fontSize: 64, margin: 0 }}>{scene.title}</h2>
+    <h2 style={{ fontSize: 76, margin: 0, textShadow: "0 6px 18px rgba(0,0,0,0.7)" }}>{scene.title}</h2>
     <Brain t={t} />
   </div>
 );
@@ -117,7 +120,7 @@ const RegionsScene: React.FC<{ scene: Scene; t: number }> = ({ scene, t }) => {
   const off = interpolate(t, [0, 0.6], [0, 1], { extrapolateRight: "clamp" });
   return (
     <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", height: "100%", textAlign: "center", gap: 30 }}>
-      <h2 style={{ fontSize: 60, margin: 0 }}>{scene.title}</h2>
+      <h2 style={{ fontSize: 72, margin: 0, textShadow: "0 6px 18px rgba(0,0,0,0.7)" }}>{scene.title}</h2>
       <Brain t={t} grayAmount={off} />
       <div style={{ fontSize: 48, color: C.red }}>{scene.lines?.[0]}</div>
       <div style={{ fontSize: 36, opacity: 0.8 }}>{scene.lines?.[1]}</div>
@@ -130,7 +133,7 @@ const ScanScene: React.FC<{ scene: Scene; t: number }> = ({ scene, t }) => {
   const scanY = interpolate(t, [0, 1], [0, 100]);
   return (
     <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", height: "100%", textAlign: "center", gap: 30 }}>
-      <h2 style={{ fontSize: 60, margin: 0 }}>{scene.title}</h2>
+      <h2 style={{ fontSize: 72, margin: 0, textShadow: "0 6px 18px rgba(0,0,0,0.7)" }}>{scene.title}</h2>
       <div style={{ position: "relative", width: 420, height: 420 }}>
         <Brain t={1} glow />
         <div style={{
@@ -149,7 +152,7 @@ const TimelineScene: React.FC<{ scene: Scene; t: number }> = ({ scene, t }) => {
   const x = interpolate(t, [0, 0.7], [0, 100], { extrapolateRight: "clamp" });
   return (
     <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", height: "100%", textAlign: "center", gap: 40 }}>
-      <h2 style={{ fontSize: 60, margin: 0 }}>{scene.title}</h2>
+      <h2 style={{ fontSize: 72, margin: 0, textShadow: "0 6px 18px rgba(0,0,0,0.7)" }}>{scene.title}</h2>
       <div style={{ width: "80%", height: 8, background: "rgba(255,255,255,0.2)", position: "relative", borderRadius: 4 }}>
         <div style={{ width: `${x}%`, height: "100%", background: C.yellow, borderRadius: 4 }} />
       </div>
@@ -169,7 +172,7 @@ const BarsScene: React.FC<{ scene: Scene; t: number }> = ({ scene, t }) => {
   const b2 = interpolate(t, [0.3, 0.7], [0, 20], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", height: "100%", textAlign: "center", gap: 40 }}>
-      <h2 style={{ fontSize: 64, margin: 0 }}>{scene.title}</h2>
+      <h2 style={{ fontSize: 76, margin: 0, textShadow: "0 6px 18px rgba(0,0,0,0.7)" }}>{scene.title}</h2>
       <div style={{ display: "flex", gap: 60, alignItems: "flex-end" }}>
         <div style={{ textAlign: "center" }}>
           <div style={{ width: 120, height: `${b1 * 30}px`, background: C.cyan, borderRadius: 8 }} />
@@ -188,7 +191,7 @@ const CtaScene: React.FC<{ scene: Scene; t: number }> = ({ scene, t }) => {
   const scale = interpolate(t, [0, 0.3], [0.5, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.5)) });
   return (
     <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", height: "100%", textAlign: "center", gap: 30 }}>
-      <h2 style={{ fontSize: 72, margin: 0, transform: `scale(${scale})` }}>{scene.title}</h2>
+      <h2 style={{ fontSize: 84, margin: 0, transform: `scale(${scale})`, textShadow: "0 6px 18px rgba(0,0,0,0.7)" }}>{scene.title}</h2>
       <div style={{ fontSize: 44, color: C.yellow }}>{scene.subtitle}</div>
     </div>
   );
