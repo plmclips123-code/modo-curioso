@@ -1,40 +1,6 @@
 Modo: borrador
 Fallos:
-La memoria es como un video que se reproduce:
-e/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50
-            return new NotFoundError(status, error, message, headers);
-                   ^
-
-NotFoundError: 404 status code (no body)
-    at APIError.generate (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50:20)
-    at OpenAI.makeStatusError (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:295:25)
-    at OpenAI.makeRequest (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:339:30)
-    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-    at async generarGuion (file:///home/runner/work/modo-curioso/modo-curioso/scripts/lib/llm.mjs:37:15)
-    at async file:///home/runner/work/modo-curioso/modo-curioso/scripts/guion.mjs:12:15 {
-  status: 404,
-  headers: {
-    'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
-    'content-encoding': 'gzip',
-    'content-type': 'application/json; charset=UTF-8',
-    date: 'Sat, 19 Dec 2026 05:20:27 GMT',
-    server: 'scaffolding on HTTPServer2',
-    'server-timing': 'gfet4t7; dur=71',
-    'transfer-encoding': 'chunked',
-    vary: 'Origin, X-Origin, Referer',
-    'x-content-type-options': 'nosniff',
-    'x-frame-options': 'SAMEORIGIN',
-    'x-xss-protection': '0'
-  },
-  request_id: undefined,
-  error: undefined,
-  code: undefined,
-  param: undefined,
-  type: undefined
-}
-
-Node.js v20.20.2
-Command failed: node scripts/guion.mjs La memoria es como un video que se reproduce output cerebro
+Los zurdos son mas creativos:
 file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50
             return new NotFoundError(status, error, message, headers);
                    ^
@@ -51,9 +17,113 @@ NotFoundError: 404 status code (no body)
     'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
     'content-encoding': 'gzip',
     'content-type': 'application/json; charset=UTF-8',
-    date: 'Sat, 19 Dec 2026 05:20:27 GMT',
+    date: 'Sat, 19 Dec 2026 10:25:16 GMT',
     server: 'scaffolding on HTTPServer2',
-    'server-timing': 'gfet4t7; dur=71',
+    'server-timing': 'gfet4t7; dur=69',
+    'transfer-encoding': 'chunked',
+    vary: 'Origin, X-Origin, Referer',
+    'x-content-type-options': 'nosniff',
+    'x-frame-options': 'SAMEORIGIN',
+    'x-xss-protection': '0'
+  },
+  request_id: undefined,
+  error: undefined,
+  code: undefined,
+  param: undefined,
+  type: undefined
+}
+
+Node.js v20.20.2
+Command failed: node scripts/guion.mjs Los zurdos son mas creativos output cerebro
+file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50
+            return new NotFoundError(status, error, message, headers);
+                   ^
+
+NotFoundError: 404 status code (no body)
+    at APIError.generate (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50:20)
+    at OpenAI.makeStatusError (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:295:25)
+    at OpenAI.makeRequest (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:339:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async generarGuion (file:///home/runner/work/modo-curioso/modo-curioso/scripts/lib/llm.mjs:37:15)
+    at async file:///home/runner/work/modo-curioso/modo-curioso/scripts/guion.mjs:12:15 {
+  status: 404,
+  headers: {
+    'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
+    'content-encoding': 'gzip',
+    'content-type': 'application/json; charset=UTF-8',
+    date: 'Sat, 19 Dec 2026 10:25:16 GMT',
+    server: 'scaffolding on HTTPServer2',
+    'server-timing': 'gfet4t7; dur=69',
+    'transfer-encoding': 'chunked',
+    vary: 'Origin, X-Origin, Referer',
+    'x-content-type-options': 'nosniff',
+    'x-frame-options': 'SAMEORIGIN',
+    'x-xss-protection': '0'
+  },
+  request_id: undefined,
+  error: undefined,
+  code: undefined,
+  param: undefined,
+  type: undefined
+}
+
+Node.js v20.20.2
+
+
+Los peces tienen memoria de 3 segundos:
+//home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50
+            return new NotFoundError(status, error, message, headers);
+                   ^
+
+NotFoundError: 404 status code (no body)
+    at APIError.generate (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50:20)
+    at OpenAI.makeStatusError (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:295:25)
+    at OpenAI.makeRequest (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:339:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async generarGuion (file:///home/runner/work/modo-curioso/modo-curioso/scripts/lib/llm.mjs:37:15)
+    at async file:///home/runner/work/modo-curioso/modo-curioso/scripts/guion.mjs:12:15 {
+  status: 404,
+  headers: {
+    'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
+    'content-encoding': 'gzip',
+    'content-type': 'application/json; charset=UTF-8',
+    date: 'Sat, 19 Dec 2026 10:25:16 GMT',
+    server: 'scaffolding on HTTPServer2',
+    'server-timing': 'gfet4t7; dur=77',
+    'transfer-encoding': 'chunked',
+    vary: 'Origin, X-Origin, Referer',
+    'x-content-type-options': 'nosniff',
+    'x-frame-options': 'SAMEORIGIN',
+    'x-xss-protection': '0'
+  },
+  request_id: undefined,
+  error: undefined,
+  code: undefined,
+  param: undefined,
+  type: undefined
+}
+
+Node.js v20.20.2
+Command failed: node scripts/guion.mjs Los peces tienen memoria de 3 segundos output animales
+file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50
+            return new NotFoundError(status, error, message, headers);
+                   ^
+
+NotFoundError: 404 status code (no body)
+    at APIError.generate (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/error.mjs:50:20)
+    at OpenAI.makeStatusError (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:295:25)
+    at OpenAI.makeRequest (file:///home/runner/work/modo-curioso/modo-curioso/node_modules/openai/core.mjs:339:30)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async generarGuion (file:///home/runner/work/modo-curioso/modo-curioso/scripts/lib/llm.mjs:37:15)
+    at async file:///home/runner/work/modo-curioso/modo-curioso/scripts/guion.mjs:12:15 {
+  status: 404,
+  headers: {
+    'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
+    'content-encoding': 'gzip',
+    'content-type': 'application/json; charset=UTF-8',
+    date: 'Sat, 19 Dec 2026 10:25:16 GMT',
+    server: 'scaffolding on HTTPServer2',
+    'server-timing': 'gfet4t7; dur=77',
     'transfer-encoding': 'chunked',
     vary: 'Origin, X-Origin, Referer',
     'x-content-type-options': 'nosniff',
