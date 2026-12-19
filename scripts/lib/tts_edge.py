@@ -39,6 +39,6 @@ async def sintetizar(texto, voz, audio_out, json_out):
 
 if __name__ == "__main__":
     if len(sys.argv) != 5:
-        print("Uso: tts_edge.py <texto> <audio.mp3> <tiempos.json>", file=sys.stderr)
+        print("Uso: tts_edge.py <texto> <voz> <audio.mp3> <tiempos.json>", file=sys.stderr)
         sys.exit(1)
     asyncio.run(sintetizar(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]))
