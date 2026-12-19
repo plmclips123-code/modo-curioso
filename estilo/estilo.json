@@ -1,0 +1,22 @@
+{
+  "nombre": "Modo Curioso",
+  "lema": "Cosas que crees que sabes. Y no.",
+  "colores": {
+    "fondo": "#151b54",
+    "amarillo": "#ffd23f",
+    "rojo": "#ff4d5a",
+    "cyan": "#4dd8ff",
+    "blanco": "#ffffff"
+  },
+  "fuente": "Arial Black",
+  "formato": {
+    "ancho": 1080,
+    "alto": 1920,
+    "fps": 30,
+    "duracionMaxSeg": 60
+  },
+  "ritmo": {
+    "palabrasPorSegundo": 2.6,
+    "pausaEntreBloquesSeg": 0.4
+  }
+}

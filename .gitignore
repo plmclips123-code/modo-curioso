@@ -1,0 +1,24 @@
+# Dependencias
+node_modules/
+npm-debug.log*
+
+# Salidas de render
+out/
+output/
+*.mp4
+*.webm
+*.wav
+*.mp3
+
+# Archivos temporales
+.tmp/
+temp/
+
+# Variables locales
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+vista.png
