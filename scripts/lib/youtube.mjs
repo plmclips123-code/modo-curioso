@@ -3,10 +3,10 @@ import { createReadStream } from "node:fs";
 
 export async function subirYouTube(videoPath, meta, modo) {
   const oauth2 = new google.auth.OAuth2(
-    process.env.YT_CLIENT_ID,
-    process.env.YT_CLIENT_SECRET
+    (process.env.YT_CLIENT_ID || "").trim(),
+    (process.env.YT_CLIENT_SECRET || "").trim()
   );
-  oauth2.setCredentials({ refresh_token: process.env.YT_REFRESH_TOKEN });
+  oauth2.setCredentials({ refresh_token: (process.env.YT_REFRESH_TOKEN || "").trim() });
   const youtube = google.youtube({ version: "v3", auth: oauth2 });
 
   const privacidad = modo === "publicar" ? "public" : "private";

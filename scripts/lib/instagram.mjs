@@ -1,8 +1,8 @@
 const BASE = "https://graph.facebook.com/v20.0";
 
 export async function subirInstagram(videoUrl, caption) {
-  const userId = process.env.IG_USER_ID;
-  const token = process.env.IG_ACCESS_TOKEN;
+  const userId = (process.env.IG_USER_ID || "").trim();
+  const token = (process.env.IG_ACCESS_TOKEN || "").trim();
   if (!userId || !token) throw new Error("Faltan IG_USER_ID o IG_ACCESS_TOKEN");
 
   const createRes = await fetch(`${BASE}/${userId}/media`, {
