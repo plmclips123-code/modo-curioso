@@ -1,4 +1,4 @@
-MAIL_USER=mo***@gmail.com
+MAIL_USER=al***@gmail.com
 MAIL_TO=al***@gmail.com
 LARGO_PASSWORD=16
-ERROR: Gmail rechazo el inicio de sesion: revisa MAIL_USER y MAIL_APP_PASSWORD (debe ser una Contrasena de aplicacion de 16 caracteres). Detalle: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to 535 5.7.8 https://support.google.com/mail/?p=BadCredentials af79cd13be357-951dc34bdaesm151253285a.1 - gsmtp
+OK: mail enviado
