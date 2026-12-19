@@ -12,10 +12,13 @@ Canal de YouTube Shorts + Instagram Reels automatizado. Todos los dias se genera
 
 ## Secrets necesarios (GitHub -> Settings -> Secrets and variables -> Actions)
 
-- `OPENAI_API_KEY`: clave de OpenAI (guion).
-- `OPENAI_MODEL`: modelo (opcional, default gpt-4o-mini).
+- Guion (IA): elegir UNA clave gratis, sin tarjeta:
+  - `GEMINI_API_KEY`: clave de Google AI Studio (https://aistudio.google.com/apikey). Default del modelo: `gemini-2.5-flash`.
+  - `GROQ_API_KEY`: clave de Groq (https://console.groq.com/keys). Default del modelo: `llama-3.3-70b-versatile`.
+  - `OPENAI_API_KEY`: clave de OpenAI (pago).
+- `OPENAI_MODEL`: modelo (opcional). `OPENAI_BASE_URL`: solo si usas OpenAI compatible (opcional).
 - Voz (TTS): gratis con edge-tts (Microsoft Edge). No requiere secret. Opcional: `EDGE_TTS_VOICE` (default `es-AR-ElenaNeural`).
-- `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`: OAuth de YouTube Data API.
+- `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`: OAuth de YouTube Data API. El refresh token se genera una vez con `node scripts/obtener_refresh_token.mjs <client_id> <client_secret>` (ver instrucciones abajo).
 - `IG_USER_ID`, `IG_ACCESS_TOKEN`: Instagram Graph API.
 - `MAIL_USER`, `MAIL_APP_PASSWORD`, `MAIL_TO`: SMTP (Gmail) para avisos.
 

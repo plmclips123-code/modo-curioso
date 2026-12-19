@@ -34,6 +34,9 @@ jobs:
       - name: Generar y publicar
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
           EDGE_TTS_VOICE: ${{ secrets.EDGE_TTS_VOICE }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

@@ -4,7 +4,8 @@
   "private": true,
   "description": "Shorts diarios automatizados de Modo Curioso (YouTube + Instagram).",
   "scripts": {
-    "pipeline:run": "node scripts/pipeline.mjs"
+    "pipeline:run": "node scripts/pipeline.mjs",
+    "token:youtube": "node scripts/obtener_refresh_token.mjs"
   },
   "dependencies": {
     "googleapis": "^144.0.0",
