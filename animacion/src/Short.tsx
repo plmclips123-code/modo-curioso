@@ -89,12 +89,11 @@ const SceneView: React.FC<{ scene: Scene; index: number; images?: string[] }> = 
 
       {scene.caption && (
         <div style={{
-          position: "absolute", bottom: 720, left: 40, right: 40, textAlign: "center",
-          fontSize: 64, lineHeight: 1.12, fontWeight: 900, color: C.yellow,
-          WebkitTextStroke: "7px #0b0f2e",
-          textShadow: "0 8px 22px rgba(0,0,0,0.95)",
-          background: "rgba(10,14,45,0.8)", padding: "16px 26px", borderRadius: 22,
-          border: `4px solid ${C.yellow}`,
+          position: "absolute", bottom: 560, left: 40, right: 40, textAlign: "center",
+          fontSize: 68, lineHeight: 1.12, fontWeight: 900, color: C.yellow,
+          WebkitTextStroke: "9px #0b0f2e",
+          paintOrder: "stroke fill",
+          textShadow: "0 6px 0 #0b0f2e, 0 10px 26px rgba(0,0,0,0.95)",
           transform: `scale(${interpolate(t, [0, 0.08], [0.8, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.back(1.4)) })})`,
           opacity: interpolate(t, [0, 0.08, 0.9, 1], [0, 1, 1, 0.75], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
         }}>
