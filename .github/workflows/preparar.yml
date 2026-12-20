@@ -45,9 +45,6 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           MAIL_USER: ${{ secrets.MAIL_USER }}
           MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
-          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
-          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
         run: |
           faltan=""
           [ -n "$GEMINI_API_KEY$GROQ_API_KEY$OPENAI_API_KEY" ] || faltan="$faltan clave_IA(GEMINI_API_KEY_o_GROQ_API_KEY)"
@@ -56,9 +53,6 @@ jobs:
           [ -n "$YT_REFRESH_TOKEN" ] || faltan="$faltan YT_REFRESH_TOKEN"
           [ -n "$MAIL_USER" ] || faltan="$faltan MAIL_USER"
           [ -n "$MAIL_APP_PASSWORD" ] || faltan="$faltan MAIL_APP_PASSWORD"
-          [ -n "$TIKTOK_CLIENT_KEY" ] || echo "::warning::Falta TIKTOK_CLIENT_KEY (TikTok desactivado)"
-          [ -n "$TIKTOK_CLIENT_SECRET" ] || echo "::warning::Falta TIKTOK_CLIENT_SECRET (TikTok desactivado)"
-          [ -n "$TIKTOK_REFRESH_TOKEN" ] || echo "::warning::Falta TIKTOK_REFRESH_TOKEN (TikTok desactivado)"
           if [ -n "$faltan" ]; then
             echo "::error::Faltan secretos:$faltan"
             exit 1
@@ -77,10 +71,6 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
-          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-          GH_PAT: ${{ secrets.GH_PAT }}
           MAIL_USER: ${{ secrets.MAIL_USER }}
           MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}

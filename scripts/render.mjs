@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, copyFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { resolve, join } from "node:path";
 import os from "node:os";
@@ -8,23 +8,46 @@ if (!folder) { console.error("Uso: node scripts/render.mjs <carpeta>"); process.
 const absFolder = resolve(folder);
 const guion = JSON.parse(readFileSync(join(absFolder, "guion.json"), "utf8"));
 
-const props = { scenes: guion.escenas };
+const animDir = resolve("animacion");
+const publicDir = join(animDir, "public");
+
+// Copiar imagenes del tema a public/ para que Remotion las pueda mostrar.
+const images = [];
+const imgDir = join(absFolder, "imagenes");
+const tmpName = `render-${Date.now()}`;
+let tmpPublic = null;
+if (existsSync(imgDir)) {
+  const files = readdirSync(imgDir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort();
+  if (files.length > 0) {
+    tmpPublic = join(publicDir, tmpName);
+    mkdirSync(tmpPublic, { recursive: true });
+    for (const f of files) {
+      copyFileSync(join(imgDir, f), join(tmpPublic, f));
+      images.push(`${tmpName}/${f}`);
+    }
+  }
+}
+
+const props = { scenes: guion.escenas, images };
 const propsPath = join(absFolder, "props.json");
 writeFileSync(propsPath, JSON.stringify(props));
 
 const outSilent = join(absFolder, "video_silencio.mp4");
-const animDir = resolve("animacion");
 const cli = join(animDir, "node_modules", "@remotion", "cli", "remotion-cli.js");
 if (!existsSync(cli)) throw new Error("Falta Remotion en animacion/node_modules (ejecuta npm install en animacion)");
 
 const cpus = typeof os.availableParallelism === "function" ? os.availableParallelism() : os.cpus().length;
 const concurrencia = Math.max(1, Math.min(4, cpus));
 
-execFileSync(
-  "node",
-  [cli, "render", "src/index.ts", "Short", outSilent, `--props=${propsPath}`, `--concurrency=${concurrencia}`],
-  { stdio: "inherit", cwd: animDir }
-);
+try {
+  execFileSync(
+    "node",
+    [cli, "render", "src/index.ts", "Short", outSilent, `--props=${propsPath}`, `--concurrency=${concurrencia}`],
+    { stdio: "inherit", cwd: animDir }
+  );
+} finally {
+  if (tmpPublic) { try { rmSync(tmpPublic, { recursive: true, force: true }); } catch {} }
+}
 
 execFileSync(
   "ffmpeg",

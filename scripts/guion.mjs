@@ -9,7 +9,7 @@ const slug = tema.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40);
 const folder = `${outdir}/${slug}-${Date.now()}`;
 mkdirSync(folder, { recursive: true });
 
-const TIPOS = ["title", "regions", "scan", "timeline", "bars", "cta", "brain"];
+const TIPOS = ["title", "regions", "scan", "timeline", "bars", "brain", "myth", "data", "steps", "compare", "cta"];
 const str = (v) => (typeof v === "string" ? v.trim() : v == null ? "" : String(v).trim());
 
 const guion = await generarGuion(tema);

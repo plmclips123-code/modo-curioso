@@ -63,6 +63,7 @@ try {
         .pop();
       console.log("Guion:", folder);
       correr("scripts/voz.mjs", [folder]);
+      correr("scripts/imagenes.mjs", [folder]);
       correr("scripts/render.mjs", [folder]);
       correr("scripts/subir.mjs", [folder, modo]);
       marcarUsado(t.id);

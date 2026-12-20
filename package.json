@@ -2,10 +2,9 @@
   "name": "modo-curioso",
   "version": "1.0.0",
   "private": true,
-  "description": "Shorts diarios automatizados de Modo Curioso (YouTube + Instagram + TikTok).",
+  "description": "Shorts diarios automatizados de Modo Curioso (YouTube + Instagram).",
   "scripts": {
     "pipeline:run": "node scripts/pipeline.mjs",
-    "token:tiktok": "node scripts/obtener_refresh_token_tiktok.mjs",
     "token:youtube": "node scripts/obtener_refresh_token.mjs"
   },
   "dependencies": {

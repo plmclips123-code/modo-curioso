@@ -1,12 +1,12 @@
 # Modo Curioso
 
-Canal de YouTube Shorts + Instagram Reels + TikTok automatizado. Todos los dias se generan y publican 4 Shorts (2 a las 02:00 y 2 a las 14:00, hora Argentina) sobre temas del tipo "cosas que crees que sabes y no".
+Canal de YouTube Shorts + Instagram Reels automatizado. Todos los dias se generan y publican 4 Shorts (2 a las 02:00 y 2 a las 14:00, hora Argentina) sobre temas del tipo "cosas que crees que sabes y no".
 
 ## Estructura
 
 - `animacion/`: proyecto Remotion (React) que renderiza cada Short.
 - `datos/temas.json`: banco de temas. `datos/temas_usados.json`: temas ya usados (no se repiten).
-- `scripts/`: pipeline (elegir tema, guion, voz, render, subida, aviso).
+- `scripts/`: pipeline (elegir tema, guion, voz, imagenes, render, subida, aviso).
 - `estilo/estilo.json`: colores, fuentes, ritmo.
 - `.github/workflows/`: automatizacion diaria.
 
@@ -20,8 +20,6 @@ Canal de YouTube Shorts + Instagram Reels + TikTok automatizado. Todos los dias 
 - Voz (TTS): gratis con edge-tts (Microsoft Edge). No requiere secret. Opcional: `EDGE_TTS_VOICE` (default `es-AR-ElenaNeural`).
 - `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`: OAuth de YouTube Data API. El refresh token se genera una vez con `node scripts/obtener_refresh_token.mjs <client_id> <client_secret>` (ver instrucciones abajo).
 - `IG_USER_ID`, `IG_ACCESS_TOKEN`: Instagram Graph API.
-- `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN`: TikTok Content Posting API (Direct Post). El refresh token se genera una vez con `node scripts/obtener_refresh_token_tiktok.mjs <client_key> <client_secret>` (ver instrucciones abajo). La app debe tener aprobado el scope `video.publish` para publicar publicamente (en sandbox solo publica como SELF_ONLY).
-- `GH_PAT` (opcional): Personal Access Token con scope `repo` para guardar automaticamente el refresh token rotado de TikTok en los secrets. Si no se configura, hay que actualizar `TIKTOK_REFRESH_TOKEN` a mano cuando rote.
 - `MAIL_USER`, `MAIL_APP_PASSWORD`, `MAIL_TO`: SMTP (Gmail) para avisos.
 
 ## Modo borrador

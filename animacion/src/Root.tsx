@@ -4,7 +4,7 @@ import { Short } from "./Short";
 
 const SceneSchema = z.object({
   id: z.string(),
-  type: z.enum(["title", "brain", "regions", "scan", "timeline", "bars", "cta"]),
+  type: z.enum(["title", "brain", "regions", "scan", "timeline", "bars", "myth", "data", "steps", "compare", "cta"]),
   duration: z.number().positive(),
   title: z.string().optional(),
   subtitle: z.string().optional(),
@@ -14,14 +14,15 @@ const SceneSchema = z.object({
 
 const PropsSchema = z.object({
   scenes: z.array(SceneSchema),
+  images: z.array(z.string()).optional(),
 });
 
 const sampleScenes = [
-  { id: "s1", type: "title" as const, duration: 6, title: "USAS SOLO EL 10% DE TU CEREBRO", subtitle: "MENTIRA", caption: "Usas solo el diez por ciento de tu cerebro. Mentira." },
-  { id: "s2", type: "regions" as const, duration: 10, title: "SI TE FALTARA EL 90%", lines: ["90% APAGADO", "NO PODRIAS CAMINAR", "NI RESPIRAR"], caption: "Si te faltara el noventa por ciento, no podrias caminar ni respirar." },
-  { id: "s3", type: "scan" as const, duration: 11, title: "RESONANCIA MAGNETICA", lines: ["ACTIVIDAD 100%", "TODO EL CEREBRO TRABAJA", "HASTA DORMIDO"], caption: "La resonancia muestra actividad en todo el cerebro. Incluso dormido." },
-  { id: "s4", type: "timeline" as const, duration: 9, title: "EL MITO TIENE +100 ANOS", lines: ["NUNCA SE COMPROBO", "SIN NINGUNA PRUEBA"], caption: "El mito tiene mas de cien anos. Nunca se comprobo." },
-  { id: "s5", type: "bars" as const, duration: 8, title: "TU CEREBRO", lines: ["PESA 2%", "GASTA 20%"], caption: "Tu cerebro pesa el dos por ciento y gasta el veinte por ciento de tu energia." },
+  { id: "s1", type: "title" as const, duration: 5, title: "USAS SOLO EL 10% DE TU CEREBRO", subtitle: "MENTIRA", caption: "Usas solo el diez por ciento de tu cerebro. Mentira." },
+  { id: "s2", type: "myth" as const, duration: 9, title: "EL MITO DE SIEMPRE", lines: ["SOLO USAS EL 10%", "USAS TODO EL CEREBRO"], caption: "No usas solo el diez por ciento. Usas todo el cerebro." },
+  { id: "s3", type: "data" as const, duration: 9, title: "TU CEREBRO", lines: ["2%", "ESO PESA TU CEREBRO", "Y GASTA EL 20% DE TU ENERGIA"], caption: "Tu cerebro pesa el dos por ciento y gasta el veinte de tu energia." },
+  { id: "s4", type: "steps" as const, duration: 9, title: "COMO LO SABEMOS", lines: ["RESONANCIAS", "ACTIVIDAD EN TODO", "HASTA DORMIDO"], caption: "Las resonancias muestran actividad en todo el cerebro. Hasta dormido." },
+  { id: "s5", type: "compare" as const, duration: 8, title: "MITO VS REALIDAD", lines: ["10% APAGADO", "100% ACTIVO"], caption: "El mito dice diez por ciento. La realidad dice cien por ciento." },
   { id: "s6", type: "cta" as const, duration: 4, title: "SEGUI EN MODO CURIOSO", subtitle: "UN DATO NUEVO CADA DIA", caption: "Segui en Modo Curioso. Un dato nuevo cada dia." },
 ];
 

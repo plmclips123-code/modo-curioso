@@ -8,11 +8,12 @@ import edge_tts
 
 
 async def sintetizar(texto, voz, audio_out, json_out):
-    rate = os.environ.get("EDGE_TTS_RATE", "+15%")
+    rate = os.environ.get("EDGE_TTS_RATE", "+30%")
+    pitch = os.environ.get("EDGE_TTS_PITCH", "+10Hz")
     ultimo_error = None
     for intento in range(3):
         try:
-            comm = edge_tts.Communicate(texto, voz, rate=rate, boundary="WordBoundary")
+            comm = edge_tts.Communicate(texto, voz, rate=rate, pitch=pitch, boundary="WordBoundary")
             audio = bytearray()
             words = []
             async for chunk in comm.stream():
