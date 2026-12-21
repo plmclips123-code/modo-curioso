@@ -22,6 +22,7 @@ const PropsSchema = z.object({
   scenes: z.array(SceneSchema),
   images: z.array(z.string()).optional(),
   timings: z.array(TimingSchema).optional(),
+  tema: z.string().optional(),
 });
 
 // Guion de muestra: maximo 4 palabras visibles por escena; el caption es el subtitulo hablado.

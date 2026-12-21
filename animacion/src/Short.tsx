@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, interpolateColors, Easing } from "remotion";
+import { TEMAS, elegirTema, type Tema } from "./temas";
 
 const C = {
   bg: "#151b54",
@@ -21,7 +22,7 @@ const CAP_FS = 54;
 const CAP_GAP = 16;
 const CAP_PAD_X = 28;
 const CAP_SIDE = 40;
-const CAP_TOP = H * 0.75;
+const CAP_TOP = H * 0.728;
 const CAP_H = H * 0.25;
 const NODE_POS: [number, number][] = [[72, 82], [148, 82], [72, 130], [148, 130]];
 
@@ -190,35 +191,14 @@ const Mark: React.FC<{ kind: "x" | "ok"; x: number; y: number; scale?: number; o
   );
 };
 
-const HeroBrain: React.FC<{
-  x: number; y: number; size?: number; fill?: string; stroke?: string;
-  dim?: number; glow?: number; glowColor?: string; lit?: number[]; nodeColors?: string[];
-  scale?: number; rotate?: number; opacity?: number;
-}> = ({ x, y, size = 460, fill = C.yellow, stroke = "#e59b00", dim = 0, glow = 0, glowColor = C.cyan, lit, nodeColors, scale = 1, rotate = 0, opacity = 1 }) => {
-  const h = size * (200 / 220);
-  return (
-    <div style={{ position: "absolute", left: x - size / 2, top: y - h / 2, width: size, height: h, opacity, transform: `scale(${scale}) rotate(${rotate}deg)`, transformOrigin: "50% 50%" }}>
-      {glow > 0 && <div style={{ position: "absolute", left: "50%", top: "50%", width: size * 2, height: size * 2, marginLeft: -size, marginTop: -size, borderRadius: "50%", background: `radial-gradient(circle, ${glowColor} 0%, transparent 62%)`, opacity: Math.min(0.8, glow * 0.5) }} />}
-      <svg viewBox="0 0 220 200" width={size} height={h} style={{ position: "relative", overflow: "visible", filter: `grayscale(${dim * 0.85}) brightness(${1 - dim * 0.42})` }}>
-        <path d="M108 30 C92 12 58 12 44 34 C22 32 8 56 18 78 C2 96 10 126 32 134 C34 162 64 178 88 166 C98 176 108 172 108 158 Z" fill={fill} stroke={stroke} strokeWidth="8" strokeLinejoin="round" />
-        <path d="M112 30 C128 12 162 12 176 34 C198 32 212 56 202 78 C218 96 210 126 188 134 C186 162 156 178 132 166 C122 176 112 172 112 158 Z" fill={fill} stroke={stroke} strokeWidth="8" strokeLinejoin="round" />
-        <path d="M74 62 q20 -18 36 2 M60 104 q22 -16 40 4 M80 142 q16 -14 28 2" stroke={stroke} strokeWidth="8" fill="none" strokeLinecap="round" />
-        <path d="M146 62 q-20 -18 -36 2 M160 104 q-22 -16 -40 4 M140 142 q-16 -14 -28 2" stroke={stroke} strokeWidth="8" fill="none" strokeLinecap="round" />
-        {lit && NODE_POS.map(([nx, ny], i) => {
-          const l = Math.max(0, lit[i] ?? 0);
-          const col = nodeColors?.[i] || C.cyan;
-          return (
-            <g key={i}>
-              <circle cx={nx} cy={ny} r={19} fill="rgba(15,20,70,0.5)" />
-              <circle cx={nx} cy={ny} r={19} fill={col} opacity={Math.min(1, l)} />
-              {l > 0.05 && <circle cx={nx} cy={ny} r={19 + 13 * Math.min(1.4, l)} fill="none" stroke={col} strokeWidth="5" opacity={Math.max(0, 0.7 - Math.abs(l - 1) * 0.9)} />}
-            </g>
-          );
-        })}
-        <path d="M110 34 L110 160" stroke={stroke} strokeWidth="8" strokeLinecap="round" opacity="0.85" />
-      </svg>
-    </div>
-  );
+// Cada tema del video usa su propio dibujo animado (ver temas.tsx).
+const TemaCtx = React.createContext<Tema>(TEMAS.lupa);
+const useTema = () => React.useContext(TemaCtx);
+const hexA = (hex: string, a: number) => {
+  const h = hex.replace("#", "");
+  const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const n = parseInt(full, 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 };
 
 const Gauge: React.FC<{ cx: number; cy: number; r: number; pct: number; color: string; width?: number; opacity?: number }> = ({ cx, cy, r, pct, color, width = 30, opacity = 1 }) => {
@@ -329,6 +309,7 @@ const TitleScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words })
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
+  const Hero = useTema().Hero;
   const [kicker, stamp] = allocate([scene.title, scene.subtitle || scene.lines?.[0]]);
   const tNum = at(words, ["diez", "por ciento", "10", "solo"], 0.2, dur);
   const tLie = at(words, ["mentira", "falso", "mito", "nunca"], 0.74, dur);
@@ -345,7 +326,7 @@ const TitleScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words })
       {flash > 0 && <AbsoluteFill style={{ background: C.red, opacity: 0.16 * flash }} />}
       <Kicker text={kicker} y={196} opacity={Math.min(1, inP * 1.4)} scale={0.8 + 0.2 * inP} strikeNums={lieS} />
       <Gauge cx={540} cy={880} r={300} pct={ringP} color={arcColor} width={30} opacity={Math.min(1, inP * 1.4)} />
-      <HeroBrain x={540 + sh} y={880} size={480} dim={lieS * 0.55} glow={0.28 + 0.1 * Math.sin(t * 4) * (1 - lieS)} glowColor={C.yellow} scale={0.8 + 0.2 * inP} />
+      <Hero x={540 + sh} y={880} size={480} dim={lieS * 0.55} glow={0.28 + 0.1 * Math.sin(t * 4) * (1 - lieS)} glowColor={C.yellow} scale={0.8 + 0.2 * inP} t={t} />
       {stamp && lieS > 0.001 && <Stamp text={stamp} x={540 + sh * 0.6} y={880} scale={2.4 - 1.4 * lieRaw} opacity={Math.min(1, lieRaw * 3)} />}
     </>
   );
@@ -355,6 +336,7 @@ const MythScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words }) 
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
+  const Hero = useTema().Hero;
   const [kM, kR, n1, n2] = allocate([scene.title || "MITO", scene.subtitle || "REALIDAD", scene.lines?.[0] || "10%", scene.lines?.[1] || "100%"]);
   const tMyth = at(words, ["diez", "solo", "mito", "apagado", "10"], 0.26, dur);
   const tTruth = at(words, ["todo", "realidad", "cien", "activo", "100"], 0.56, dur);
@@ -383,7 +365,7 @@ const MythScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words }) 
         )}
       </div>
       <Gauge cx={540} cy={880} r={280} pct={pct} color={arcColor} width={30} opacity={Math.min(1, inP * 1.4)} />
-      <HeroBrain x={540} y={880} size={470} dim={0.25 * (1 - truthRamp)} glow={glow} glowColor={truthRamp > 0.3 ? C.cyan : C.yellow} lit={lit} scale={0.86 + 0.14 * inP + 0.05 * (truthRaw - truthRamp)} />
+      <Hero x={540} y={880} size={470} dim={0.25 * (1 - truthRamp)} glow={glow} glowColor={truthRamp > 0.3 ? C.cyan : C.yellow} lit={lit} scale={0.86 + 0.14 * inP + 0.05 * (truthRaw - truthRamp)} t={t} />
       <div style={{ position: "absolute", top: 1194, left: 0, right: 0, height: 170, display: "flex", justifyContent: "center", alignItems: "center", gap: 120, ...strokeText }}>
         {n1 && (
           <div style={{ position: "relative", fontSize: 112, fontWeight: 900, color: C.red, opacity: t >= tMyth ? Math.min(1, mythP * 2) * (1 - 0.65 * truthRamp) : 0, transform: `scale(${0.5 + 0.5 * mythP - 0.12 * truthRamp})` }}>
@@ -405,12 +387,17 @@ const DataScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words }) 
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
+  const T = useTema();
+  const Hero = T.Hero;
+  const silueta = T.silueta;
   const [kicker, n1, n2] = allocate([scene.title, scene.lines?.[0], scene.lines?.[1]]);
   const p1 = Math.max(0, Math.min(1, (parseNum(n1) ?? 2) / 100));
   const p2 = Math.max(0, Math.min(1, (parseNum(n2) ?? 20) / 100));
-  // El cerebro sale del centro (escena anterior) y entra en el cuerpo.
+  // El dibujo del tema sale del centro (escena anterior). Solo el cerebro entra en el cuerpo humano.
   const move = ramp(t, 0, 0.62, Easing.inOut(Easing.cubic));
-  const bx = lerp(540, 250, move), by = lerp(880, 606, move), bs = lerp(470, 196, move);
+  const bx = lerp(540, 250, move);
+  const by = lerp(880, silueta ? 606 : 720, move);
+  const bs = lerp(470, silueta ? 196 : 236, move);
   const bodyIn = pop(t, 0.18, 0.4);
   const tWeigh = at(words, ["dos", "pesa", "2"], 0.28, dur);
   const tBurn = at(words, ["gasta", "quema", "consume", "energia"], 0.54, dur);
@@ -421,14 +408,14 @@ const DataScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words }) 
   const twentyP = t >= tTwenty ? pop(t, tTwenty, 0.45) : 0;
   const fill2 = ramp(t, tTwenty, 0.8);
   const flash = t >= tBurn ? Math.max(0, 1 - (t - tBurn) / 0.55) : 0;
-  const bodyBump = t >= tWeigh ? Math.sin(ramp(t, tWeigh, 0.35) * Math.PI) * 0.035 : 0;
+  const bodyBump = silueta && t >= tWeigh ? Math.sin(ramp(t, tWeigh, 0.35) * Math.PI) * 0.035 : 0;
   const boltOp = 0.22 + 0.78 * Math.min(1, burnP * 2);
   const boltScale = 0.85 + 0.15 * burnP + flash * 0.35 + (t >= tBurn ? 0.05 * Math.sin((t - tBurn) * 10) * Math.exp(-(t - tBurn) * 2) : 0);
   const labelStyle: React.CSSProperties = { position: "absolute", fontSize: 120, fontWeight: 900, whiteSpace: "nowrap", ...strokeText };
   return (
     <>
       <Kicker text={kicker} y={190} opacity={ramp(t, 0, 0.3)} />
-      <div style={{ position: "absolute", inset: 0, opacity: Math.min(1, bodyIn), transform: `scale(${1 + bodyBump})`, transformOrigin: "250px 1230px" }}>
+      {silueta && <div style={{ position: "absolute", inset: 0, opacity: Math.min(1, bodyIn), transform: `scale(${1 + bodyBump})`, transformOrigin: "250px 1230px" }}>
         <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
           <rect x={352} y={726} width={54} height={206} rx={27} fill={C.body} stroke={C.bodyLine} strokeWidth={7} />
           <rect x={94} y={726} width={54} height={206} rx={27} fill={C.body} stroke={C.bodyLine} strokeWidth={7} />
@@ -439,8 +426,8 @@ const DataScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words }) 
           <rect x={84} y={1178} width={332} height={58} rx={24} fill="#0e1340" stroke={C.yellow} strokeWidth={8} />
           <rect x={212} y={1190} width={76} height={32} rx={10} fill={C.bg} stroke={flash > 0.05 ? C.yellow : C.cyan} strokeWidth={5} />
         </svg>
-      </div>
-      <HeroBrain x={bx} y={by} size={bs} glow={0.14 + 0.45 * flash + 0.05 * Math.sin(t * 5) * fill2} glowColor={C.yellow} />
+      </div>}
+      <Hero x={bx} y={by} size={bs} glow={0.14 + 0.45 * flash + 0.05 * Math.sin(t * 5) * fill2} glowColor={C.yellow} t={t} />
       {flash > 0 && (
         <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, opacity: Math.min(1, flash * 1.6) }}>
           <polyline points="330,652 420,676 384,738 466,762 446,824 500,846" fill="none" stroke={C.yellow} strokeWidth={12} strokeLinejoin="round" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 12px ${C.yellow})` }} />
@@ -460,11 +447,14 @@ const ScanStepsScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, word
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
+  const T = useTema();
+  const Hero = T.Hero;
   const [kicker, ...rawItems] = allocate([scene.title, ...(scene.lines || [])]);
   const items = rawItems.filter(Boolean);
-  // El cerebro vuelve del cuerpo al centro.
+  // El dibujo vuelve al centro. Si el tema tiene cuerpo, el cerebro sale del cuerpo.
   const move = ramp(t, 0, 0.65, Easing.out(Easing.cubic));
-  const bx = lerp(250, 540, move), by = lerp(606, 870, move), bs = lerp(196, 470, move);
+  const fromX = T.silueta ? 250 : 540, fromY = T.silueta ? 606 : 870, fromS = T.silueta ? 196 : 470;
+  const bx = lerp(fromX, 540, move), by = lerp(fromY, 870, move), bs = lerp(fromS, 470, move);
   const tScan = at(words, ["resonancia", "resonancias", "escaneo", "muestra", "analisis"], 0.08, dur);
   const tAll = at(words, ["todo", "toda", "actividad", "completo"], 0.46, dur);
   const sleeps = /dorm/i.test(scene.caption || "");
@@ -474,11 +464,10 @@ const ScanStepsScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, word
   const brainH = bs * (200 / 220);
   const top = by - brainH / 2;
   const scanY = top + scanPhase * brainH;
-  const nodeScreenY = NODE_POS.map(([, ny]) => by + (ny - 100) * (bs / 220));
   const lit = NODE_POS.map((_, i) => {
     if (t >= tAll - 0.05) return ramp(t, tAll + i * 0.06, 0.25, Easing.out(Easing.back(1.8)));
     if (t < tScan) return 0;
-    const firstPass = tScan + ((nodeScreenY[i] - top) / brainH) * scanDur;
+    const firstPass = tScan + 0.05 + i * 0.12;
     return t >= firstPass ? ramp(t, firstPass, 0.18) : 0;
   });
   const allP = t >= tAll ? pop(t, tAll, 0.4) : 0;
@@ -500,7 +489,7 @@ const ScanStepsScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, word
         ))}
       </svg>
       <Gauge cx={bx} cy={by} r={bs * 0.6} pct={litAvg} color={C.cyan} width={22} opacity={Math.min(1, move) * 0.9} />
-      <HeroBrain x={bx} y={by} size={bs} glow={glow} glowColor={C.cyan} lit={lit} />
+      <Hero x={bx} y={by} size={bs} glow={glow} glowColor={C.cyan} lit={lit} t={t} />
       {scanOn > 0 && (
         <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", opacity: scanOn }}>
           <rect x={bx - bs * 0.5} y={scanY - 46} width={bs} height={46} fill="url(#scanFade)" opacity={0.35} />
@@ -557,6 +546,7 @@ const CompareScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words 
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
+  const Hero = useTema().Hero;
   const m = (scene.title || "").match(/^(.*?)\s+vs\.?\s+(.*)$/i);
   let kicker = "", leftLabel = "", rightLabel = "";
   if (m) { leftLabel = m[1].trim(); rightLabel = m[2].trim(); }
@@ -576,6 +566,9 @@ const CompareScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words 
   const rShake = shake(t, tTruth, 0.35, 10);
   const litRight = NODE_POS.map((_, i) => (t >= tTruth ? ramp(t, tTruth + 0.1 + i * 0.08, 0.28, Easing.out(Easing.back(1.8))) : 0));
   const vsP = ramp(t, 0.2, 0.4, Easing.out(Easing.back(1.8)));
+  // Etiquetas largas (palabras en vez de cifras) se achican para no pisarse entre si.
+  const lfs = leftLabel.length > 6 ? 62 : leftLabel.length > 4 ? 82 : 122;
+  const rfs = rightLabel.length > 6 ? 66 : rightLabel.length > 4 ? 88 : 132;
   const valStyle: React.CSSProperties = { position: "absolute", top: 1136, fontSize: 122, fontWeight: 900, transformOrigin: "50% 50%", whiteSpace: "nowrap", ...strokeText };
   return (
     <>
@@ -583,21 +576,21 @@ const CompareScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words 
       <div style={{ position: "absolute", left: 538, top: 606, width: 4, height: 680, background: "rgba(255,255,255,0.2)", opacity: split }} />
       <Gauge cx={lx} cy={ly} r={190} pct={lp * ramp(t, tMyth, 0.45)} color={C.red} width={24} opacity={split} />
       <Gauge cx={rx + rShake} cy={ly} r={190} pct={rp * truthRamp} color={C.yellow} width={24} opacity={split} />
-      <HeroBrain x={lx} y={ly} size={bs} dim={leftDim} lit={[0, 0, 0, 0]} />
-      <HeroBrain x={rx + rShake} y={ly} size={bs} glow={0.12 + 0.45 * truthRamp + 0.06 * Math.sin(t * 5) * truthRamp} glowColor={C.yellow} lit={litRight} scale={1 + 0.05 * (truthRaw - truthRamp)} />
+      <Hero x={lx} y={ly} size={bs} dim={leftDim} lit={[0, 0, 0, 0]} t={t} />
+      <Hero x={rx + rShake} y={ly} size={bs} glow={0.12 + 0.45 * truthRamp + 0.06 * Math.sin(t * 5) * truthRamp} glowColor={C.yellow} lit={litRight} scale={1 + 0.05 * (truthRaw - truthRamp)} t={t} />
       <div style={{ position: "absolute", left: 540, top: 850, transform: `translate(-50%, -50%) scale(${0.4 + 0.6 * vsP})`, opacity: Math.min(1, vsP * 2), fontSize: 104, fontWeight: 900, color: C.white, ...strokeText }}>
         VS
       </div>
       {leftLabel && t >= tMyth && <Mark kind="x" x={lx + 120} y={ly - 140} scale={mythRaw} opacity={Math.min(1, mythRaw * 2)} />}
       {rightLabel && t >= tTruth && <Mark kind="ok" x={rx - 120} y={ly - 140} scale={truthRaw} opacity={Math.min(1, truthRaw * 2)} />}
       {leftLabel && (
-        <div style={{ ...valStyle, left: 272, color: C.red, opacity: t >= tMyth ? Math.min(1, mythRaw * 2) * (1 - 0.35 * truthRamp) : 0, transform: `translateX(-50%) scale(${0.4 + 0.6 * mythRaw})` }}>
+        <div style={{ ...valStyle, left: 272, fontSize: lfs, color: C.red, opacity: t >= tMyth ? Math.min(1, mythRaw * 2) * (1 - 0.35 * truthRamp) : 0, transform: `translateX(-50%) scale(${0.4 + 0.6 * mythRaw})` }}>
           {leftLabel}
           <span style={{ position: "absolute", left: "2%", right: "2%", top: "52%", height: 14, background: C.white, borderRadius: 99, transform: `scaleX(${ramp(t, tTruth, 0.35)})`, transformOrigin: "0 50%" }} />
         </div>
       )}
       {rightLabel && t >= tTruth && (
-        <div style={{ ...valStyle, left: 808, color: C.yellow, fontSize: 132, opacity: truthRamp, transform: `translateX(-50%) scale(${0.4 + 0.6 * truthRaw + 0.05 * (truthRaw - truthRamp)})`, textShadow: "0 10px 0 #0b0f2e, 0 0 34px rgba(255,210,63,0.55)" }}>
+        <div style={{ ...valStyle, left: 808, color: C.yellow, fontSize: rfs, opacity: truthRamp, transform: `translateX(-50%) scale(${0.4 + 0.6 * truthRaw + 0.05 * (truthRaw - truthRamp)})`, textShadow: "0 10px 0 #0b0f2e, 0 0 34px rgba(255,210,63,0.55)" }}>
           {rightLabel}
         </div>
       )}
@@ -609,6 +602,7 @@ const CtaScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words }) =
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
+  const Hero = useTema().Hero;
   const [kicker, sub] = allocate([scene.title || "MODO CURIOSO", scene.subtitle || scene.lines?.[0] || "CADA DÍA"]);
   // Los dos cerebros de la escena anterior se juntan y se vuelven la marca.
   const merge = ramp(t, 0, 0.48, Easing.inOut(Easing.cubic));
@@ -634,8 +628,8 @@ const CtaScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words }) =
       })}
       {brainOp > 0.001 && (
         <>
-          <HeroBrain x={lx} y={lerp(850, cy, merge)} size={bs} opacity={brainOp} glow={0.2} glowColor={C.yellow} lit={[1, 1, 1, 1]} />
-          <HeroBrain x={rx} y={lerp(850, cy, merge)} size={bs} opacity={brainOp} glow={0.35} glowColor={C.yellow} lit={[1, 1, 1, 1]} />
+          <Hero x={lx} y={lerp(850, cy, merge)} size={bs} opacity={brainOp} glow={0.2} glowColor={C.yellow} lit={[1, 1, 1, 1]} t={t} />
+          <Hero x={rx} y={lerp(850, cy, merge)} size={bs} opacity={brainOp} glow={0.35} glowColor={C.yellow} lit={[1, 1, 1, 1]} t={t} />
         </>
       )}
       <div style={{ position: "absolute", left: cx - 210, top: cy - 210, width: 420, height: 420, transform: `scale(${(0.5 + 0.5 * badgeP) * beat}) rotate(${(1 - badgeP) * -16}deg)`, opacity: t >= 0.4 ? Math.min(1, morph * 1.6) : 0 }}>
@@ -680,6 +674,7 @@ const MindScene: React.FC<{ scene: Scene; words: Word[]; mode: "brain" | "region
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
+  const Hero = useTema().Hero;
   const [kicker, ...rawItems] = allocate([scene.title, ...(scene.lines || [])]);
   const items = rawItems.filter(Boolean);
   const colors = [C.cyan, C.yellow, C.red, C.green];
@@ -702,7 +697,7 @@ const MindScene: React.FC<{ scene: Scene; words: Word[]; mode: "brain" | "region
         const ph = (pulse + i / 3) % 1;
         return <div key={i} style={{ position: "absolute", left: 540 - 240 - ph * 110, top: 880 - 240 - ph * 110, width: 480 + ph * 220, height: 480 + ph * 220, borderRadius: "50%", border: `6px solid ${C.yellow}`, opacity: (1 - ph) * 0.32 }} />;
       })}
-      <HeroBrain x={540} y={880} size={470} dim={mode === "regions" ? 0.3 * (1 - avg) : 0} glow={0.26 + 0.3 * avg + 0.06 * Math.sin(t * 5)} glowColor={mode === "regions" ? C.cyan : C.yellow} lit={mode === "regions" ? lit : NODE_POS.map((_, i) => lit[i] * 0)} nodeColors={colors} scale={0.85 + 0.15 * inP + 0.012 * Math.sin(t * 6)} />
+      <Hero x={540} y={880} size={470} dim={mode === "regions" ? 0.3 * (1 - avg) : 0} glow={0.26 + 0.3 * avg + 0.06 * Math.sin(t * 5)} glowColor={mode === "regions" ? C.cyan : C.yellow} lit={mode === "regions" ? lit : NODE_POS.map((_, i) => lit[i] * 0)} nodeColors={colors} scale={0.85 + 0.15 * inP + 0.012 * Math.sin(t * 6)} t={t} />
       {items.length > 0 && active >= 0 && (
         <div style={{ position: "absolute", top: 1200, left: 40, right: 40, display: "flex", justifyContent: "center" }}>
           <div style={{ background: "rgba(8,10,35,0.82)", border: `6px solid ${mode === "regions" ? colors[Math.min(3, active)] : C.yellow}`, color: C.yellow, fontSize: 80, fontWeight: 900, padding: "12px 40px 6px", borderRadius: 24, whiteSpace: "nowrap", opacity: Math.min(1, labelP * 2), transform: `scale(${0.5 + 0.5 * labelP})`, textShadow: "0 6px 0 #0b0f2e" }}>
@@ -718,6 +713,7 @@ const TimelineScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
+  const Hero = useTema().Hero;
   const [kicker, big, sub] = allocate([scene.title, scene.lines?.[0], scene.lines?.[1]]);
   const barX = 110, barW = 860, barY = 930;
   const p = ramp(t, 0.12, dur * 0.7, Easing.inOut(Easing.cubic));
@@ -729,7 +725,7 @@ const TimelineScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words
   return (
     <>
       <Kicker text={kicker} y={190} opacity={ramp(t, 0, 0.3)} />
-      <HeroBrain x={540} y={470} size={170} glow={0.3 + 0.1 * Math.sin(t * 5)} glowColor={C.cyan} scale={0.7 + 0.3 * inP} />
+      <Hero x={540} y={470} size={180} glow={0.3 + 0.1 * Math.sin(t * 5)} glowColor={C.cyan} scale={0.7 + 0.3 * inP} t={t} />
       {big && (
         <div style={{ position: "absolute", top: 596, left: 40, right: 40, textAlign: "center", fontSize: 150, fontWeight: 900, color: C.yellow, opacity: t >= tBig ? Math.min(1, bigP * 2) : 0, transform: `scale(${0.4 + 0.6 * bigP})`, whiteSpace: "nowrap", ...strokeText }}>
           {big}
@@ -797,7 +793,7 @@ const BarsScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words }) 
 };
 
 // ---------- shell ----------
-const SceneView: React.FC<{ scene: Scene; index: number; images?: string[]; timing?: Timing }> = ({ scene, index, images, timing }) => {
+const SceneView: React.FC<{ scene: Scene; index: number; images?: string[]; timing?: Timing; tema: Tema }> = ({ scene, index, images, timing, tema }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -822,9 +818,11 @@ const SceneView: React.FC<{ scene: Scene; index: number; images?: string[]; timi
   })();
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
-      {img ? <FotoFondo src={img} t={t / Math.max(0.01, dur)} index={index} /> : <FormasFondo t={t} />}
-      {body}
-      <Captions words={words} t={t} />
+      <TemaCtx.Provider value={tema}>
+        {img ? <FotoFondo src={img} t={t / Math.max(0.01, dur)} index={index} /> : <FormasFondo t={t} a1={tema.acento1} a2={tema.acento2} />}
+        {body}
+        <Captions words={words} t={t} />
+      </TemaCtx.Provider>
     </AbsoluteFill>
   );
 };
@@ -841,13 +839,13 @@ const FotoFondo: React.FC<{ src: string; t: number; index: number }> = ({ src, t
   );
 };
 
-const FormasFondo: React.FC<{ t: number }> = ({ t }) => {
+const FormasFondo: React.FC<{ t: number; a1?: string; a2?: string }> = ({ t, a1 = "#4dd8ff", a2 = "#ffd23f" }) => {
   const float = 1 + 0.1 * Math.sin(t * Math.PI * 0.5);
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 42%, #1d2670 0%, #151b54 46%, #0b0f2e 100%)" }} />
-      <div style={{ position: "absolute", width: 720, height: 720, borderRadius: "50%", top: 430, left: -300, background: "radial-gradient(circle, rgba(77,216,255,0.22) 0%, rgba(77,216,255,0) 70%)", transform: `scale(${float}) rotate(${t * 14}deg)` }} />
-      <div style={{ position: "absolute", width: 760, height: 760, borderRadius: "50%", bottom: 240, right: -300, background: "radial-gradient(circle, rgba(255,210,63,0.2) 0%, rgba(255,210,63,0) 70%)", transform: `scale(${2 - float}) rotate(${-t * 10}deg)` }} />
+      <div style={{ position: "absolute", width: 720, height: 720, borderRadius: "50%", top: 430, left: -300, background: `radial-gradient(circle, ${hexA(a1, 0.22)} 0%, ${hexA(a1, 0)} 70%)`, transform: `scale(${float}) rotate(${t * 14}deg)` }} />
+      <div style={{ position: "absolute", width: 760, height: 760, borderRadius: "50%", bottom: 240, right: -300, background: `radial-gradient(circle, ${hexA(a2, 0.2)} 0%, ${hexA(a2, 0)} 70%)`, transform: `scale(${2 - float}) rotate(${-t * 10}deg)` }} />
       <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, opacity: 0.16 }}>
         {Array.from({ length: 15 }).map((_, r) => Array.from({ length: 9 }).map((__, c) => (
           <circle key={`${r}-${c}`} cx={60 + c * 120} cy={120 + r * 120} r={3} fill={C.white} />
@@ -857,9 +855,10 @@ const FormasFondo: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-export const Short: React.FC<{ scenes: Scene[]; images?: string[]; timings?: Timing[] }> = ({ scenes, images, timings }) => {
+export const Short: React.FC<{ scenes: Scene[]; images?: string[]; timings?: Timing[]; tema?: string }> = ({ scenes, images, timings, tema }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
+  const visual = React.useMemo(() => elegirTema(tema || "", scenes), [tema, scenes]);
   const progress = Math.min(1, frame / Math.max(1, durationInFrames - 1));
   let cursor = 0;
   const seqs = scenes.map((s, i) => {
@@ -872,7 +871,7 @@ export const Short: React.FC<{ scenes: Scene[]; images?: string[]; timings?: Tim
     <AbsoluteFill style={{ background: C.bg, fontFamily: "'Arial Black', Impact, 'Segoe UI', sans-serif", color: C.white }}>
       {seqs.map(({ s, from, dur, i, timing }) => (
         <Sequence key={s.id} from={from} durationInFrames={dur}>
-          <SceneView scene={s} index={i} images={images} timing={timing} />
+          <SceneView scene={s} index={i} images={images} timing={timing} tema={visual} />
         </Sequence>
       ))}
       <div style={{ position: "absolute", top: 52, left: 48, display: "flex", alignItems: "center", gap: 14, background: "rgba(8,10,35,0.6)", padding: "10px 22px 10px 14px", borderRadius: 40, zIndex: 50 }}>

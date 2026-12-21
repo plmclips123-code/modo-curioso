@@ -35,7 +35,8 @@ if (existsSync(tiemposPath)) {
   try { timings = JSON.parse(readFileSync(tiemposPath, "utf8")); } catch {}
 }
 
-const props = { scenes: guion.escenas, images, timings };
+// El tema define el dibujo animado propio de cada video (cerebro, murcielago, pez, espacio, etc.).
+const props = { scenes: guion.escenas, images, timings, tema: guion.tema || "" };
 const propsPath = join(absFolder, "props.json");
 writeFileSync(propsPath, JSON.stringify(props));
 
