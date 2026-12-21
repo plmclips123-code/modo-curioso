@@ -28,7 +28,14 @@ if (existsSync(imgDir)) {
   }
 }
 
-const props = { scenes: guion.escenas, images };
+// Tiempos por palabra (edge-tts) para sincronizar acciones y subtitulos.
+let timings = [];
+const tiemposPath = join(absFolder, "tiempos.json");
+if (existsSync(tiemposPath)) {
+  try { timings = JSON.parse(readFileSync(tiemposPath, "utf8")); } catch {}
+}
+
+const props = { scenes: guion.escenas, images, timings };
 const propsPath = join(absFolder, "props.json");
 writeFileSync(propsPath, JSON.stringify(props));
 
