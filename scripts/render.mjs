@@ -44,6 +44,12 @@ const outSilent = join(absFolder, "video_silencio.mp4");
 const cli = join(animDir, "node_modules", "@remotion", "cli", "remotion-cli.js");
 if (!existsSync(cli)) throw new Error("Falta Remotion en animacion/node_modules (ejecuta npm install en animacion)");
 
+// Si falta la musica o algun efecto de sonido, se vuelven a generar (son propios, ver crear_audio.mjs).
+const audioFiles = ["musica.wav", "pop.wav", "whoosh.wav", "impacto.wav", "ding.wav", "buzz.wav"];
+if (!audioFiles.every((f) => existsSync(join(publicDir, "audio", f)))) {
+  execFileSync("node", [resolve("scripts", "crear_audio.mjs")], { stdio: "inherit" });
+}
+
 const cpus = typeof os.availableParallelism === "function" ? os.availableParallelism() : os.cpus().length;
 const concurrencia = Math.max(1, Math.min(4, cpus));
 
@@ -57,9 +63,29 @@ try {
   if (tmpPublic) { try { rmSync(tmpPublic, { recursive: true, force: true }); } catch {} }
 }
 
-execFileSync(
-  "ffmpeg",
-  ["-y", "-i", outSilent, "-i", join(absFolder, "voz.wav"), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", join(absFolder, "video.mp4")],
-  { stdio: "inherit" }
-);
+// Mezcla la voz con la musica y los efectos que ya trae el video de Remotion.
+// La voz queda al volumen original; la musica y los efectos van muy bajos.
+let tieneAudio = false;
+try {
+  const out = execFileSync("ffprobe", ["-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", outSilent], { encoding: "utf8" });
+  tieneAudio = out.trim().length > 0;
+} catch {}
+
+if (tieneAudio) {
+  execFileSync(
+    "ffmpeg",
+    [
+      "-y", "-i", outSilent, "-i", join(absFolder, "voz.wav"),
+      "-filter_complex", "[0:a:0]aresample=48000[a0];[1:a:0]aresample=48000[a1];[a0][a1]amix=inputs=2:duration=longest:normalize=0[a]",
+      "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", join(absFolder, "video.mp4"),
+    ],
+    { stdio: "inherit" }
+  );
+} else {
+  execFileSync(
+    "ffmpeg",
+    ["-y", "-i", outSilent, "-i", join(absFolder, "voz.wav"), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", join(absFolder, "video.mp4")],
+    { stdio: "inherit" }
+  );
+}
 console.log("OK", join(absFolder, "video.mp4"));

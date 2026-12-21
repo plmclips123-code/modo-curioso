@@ -1,4 +1,5 @@
 import React from "react";
+import { ALTS, FONDOS, TEMAS_NUEVOS } from "./temas_extra";
 
 // ---------- temas visuales ----------
 // Cada tema del video tiene su propio dibujo animado (heroe), sus colores de fondo
@@ -11,9 +12,13 @@ export type HeroProps = {
   nodeColors?: string[]; scale?: number; rotate?: number; opacity?: number; t?: number;
 };
 
+export type FondoProps = { t: number; a1: string; a2: string };
+
 export type Tema = {
   id: string;
   Hero: React.FC<HeroProps>;
+  Alt: React.FC<HeroProps>; // segunda animacion distinta del mismo tema
+  Fondo?: React.FC<FondoProps>; // dibujitos animados de fondo propios del tema
   acento1: string;
   acento2: string;
   silueta: boolean; // la escena de datos muestra el cuerpo humano (solo temas de cerebro)
@@ -510,28 +515,29 @@ const HeroLupa: React.FC<HeroProps> = ({ x, y, size = 460, dim, glow, glowColor,
 
 // ---------- registro de temas ----------
 export const TEMAS: Record<string, Tema> = {
-  cerebro: { id: "cerebro", Hero: HeroCerebro, acento1: "#4dd8ff", acento2: "#ffd23f", silueta: true },
-  murcielago: { id: "murcielago", Hero: HeroMurcielago, acento1: "#9b7bff", acento2: "#ffd23f", silueta: false },
-  pez: { id: "pez", Hero: HeroPez, acento1: "#4dd8ff", acento2: "#ffa53d", silueta: false },
-  gato: { id: "gato", Hero: HeroGato, acento1: "#7dff9b", acento2: "#ffd23f", silueta: false },
-  perro: { id: "perro", Hero: HeroPerro, acento1: "#ffd23f", acento2: "#c98a4b", silueta: false },
-  huella: { id: "huella", Hero: HeroHuella, acento1: "#ffd23f", acento2: "#ffa53d", silueta: false },
-  arana: { id: "arana", Hero: HeroArana, acento1: "#9b7bff", acento2: "#4dd8ff", silueta: false },
-  serpiente: { id: "serpiente", Hero: HeroSerpiente, acento1: "#7dff9b", acento2: "#ffd23f", silueta: false },
-  buho: { id: "buho", Hero: HeroBuho, acento1: "#ffd23f", acento2: "#c98a4b", silueta: false },
-  espacio: { id: "espacio", Hero: HeroEspacio, acento1: "#9b7bff", acento2: "#4dd8ff", silueta: false },
-  tierra: { id: "tierra", Hero: HeroTierra, acento1: "#4dd8ff", acento2: "#7dff9b", silueta: false },
-  corazon: { id: "corazon", Hero: HeroCorazon, acento1: "#ff4d5a", acento2: "#ff8fb8", silueta: false },
-  comida: { id: "comida", Hero: HeroComida, acento1: "#ff4d5a", acento2: "#7dff9b", silueta: false },
-  tecnologia: { id: "tecnologia", Hero: HeroTec, acento1: "#4dd8ff", acento2: "#8e9cff", silueta: false },
-  planta: { id: "planta", Hero: HeroPlanta, acento1: "#7dff9b", acento2: "#ffd23f", silueta: false },
-  atomo: { id: "atomo", Hero: HeroAtomo, acento1: "#4dd8ff", acento2: "#ffd23f", silueta: false },
-  deporte: { id: "deporte", Hero: HeroDeporte, acento1: "#7dff9b", acento2: "#4dd8ff", silueta: false },
-  musica: { id: "musica", Hero: HeroMusica, acento1: "#4dd8ff", acento2: "#ffd23f", silueta: false },
-  dinero: { id: "dinero", Hero: HeroDinero, acento1: "#ffd23f", acento2: "#a3680a", silueta: false },
-  corona: { id: "corona", Hero: HeroCorona, acento1: "#ffd23f", acento2: "#ff4d5a", silueta: false },
-  fantasma: { id: "fantasma", Hero: HeroFantasma, acento1: "#8e9cff", acento2: "#9b7bff", silueta: false },
-  lupa: { id: "lupa", Hero: HeroLupa, acento1: "#4dd8ff", acento2: "#ffd23f", silueta: false },
+  cerebro: { id: "cerebro", Hero: HeroCerebro, Alt: ALTS.cerebro, Fondo: FONDOS.cerebro, acento1: "#4dd8ff", acento2: "#ffd23f", silueta: true },
+  murcielago: { id: "murcielago", Hero: HeroMurcielago, Alt: ALTS.murcielago, Fondo: FONDOS.murcielago, acento1: "#9b7bff", acento2: "#ffd23f", silueta: false },
+  pez: { id: "pez", Hero: HeroPez, Alt: ALTS.pez, Fondo: FONDOS.pez, acento1: "#4dd8ff", acento2: "#ffa53d", silueta: false },
+  gato: { id: "gato", Hero: HeroGato, Alt: ALTS.gato, Fondo: FONDOS.gato, acento1: "#7dff9b", acento2: "#ffd23f", silueta: false },
+  perro: { id: "perro", Hero: HeroPerro, Alt: ALTS.perro, Fondo: FONDOS.perro, acento1: "#ffd23f", acento2: "#c98a4b", silueta: false },
+  huella: { id: "huella", Hero: HeroHuella, Alt: ALTS.huella, Fondo: FONDOS.huella, acento1: "#ffd23f", acento2: "#ffa53d", silueta: false },
+  arana: { id: "arana", Hero: HeroArana, Alt: ALTS.arana, Fondo: FONDOS.arana, acento1: "#9b7bff", acento2: "#4dd8ff", silueta: false },
+  serpiente: { id: "serpiente", Hero: HeroSerpiente, Alt: ALTS.serpiente, Fondo: FONDOS.serpiente, acento1: "#7dff9b", acento2: "#ffd23f", silueta: false },
+  buho: { id: "buho", Hero: HeroBuho, Alt: ALTS.buho, Fondo: FONDOS.buho, acento1: "#ffd23f", acento2: "#c98a4b", silueta: false },
+  espacio: { id: "espacio", Hero: HeroEspacio, Alt: ALTS.espacio, Fondo: FONDOS.espacio, acento1: "#9b7bff", acento2: "#4dd8ff", silueta: false },
+  tierra: { id: "tierra", Hero: HeroTierra, Alt: ALTS.tierra, Fondo: FONDOS.tierra, acento1: "#4dd8ff", acento2: "#7dff9b", silueta: false },
+  corazon: { id: "corazon", Hero: HeroCorazon, Alt: ALTS.corazon, Fondo: FONDOS.corazon, acento1: "#ff4d5a", acento2: "#ff8fb8", silueta: false },
+  comida: { id: "comida", Hero: HeroComida, Alt: ALTS.comida, Fondo: FONDOS.comida, acento1: "#ff4d5a", acento2: "#7dff9b", silueta: false },
+  tecnologia: { id: "tecnologia", Hero: HeroTec, Alt: ALTS.tecnologia, Fondo: FONDOS.tecnologia, acento1: "#4dd8ff", acento2: "#8e9cff", silueta: false },
+  planta: { id: "planta", Hero: HeroPlanta, Alt: ALTS.planta, Fondo: FONDOS.planta, acento1: "#7dff9b", acento2: "#ffd23f", silueta: false },
+  atomo: { id: "atomo", Hero: HeroAtomo, Alt: ALTS.atomo, Fondo: FONDOS.atomo, acento1: "#4dd8ff", acento2: "#ffd23f", silueta: false },
+  deporte: { id: "deporte", Hero: HeroDeporte, Alt: ALTS.deporte, Fondo: FONDOS.deporte, acento1: "#7dff9b", acento2: "#4dd8ff", silueta: false },
+  musica: { id: "musica", Hero: HeroMusica, Alt: ALTS.musica, Fondo: FONDOS.musica, acento1: "#4dd8ff", acento2: "#ffd23f", silueta: false },
+  dinero: { id: "dinero", Hero: HeroDinero, Alt: ALTS.dinero, Fondo: FONDOS.dinero, acento1: "#ffd23f", acento2: "#a3680a", silueta: false },
+  corona: { id: "corona", Hero: HeroCorona, Alt: ALTS.corona, Fondo: FONDOS.corona, acento1: "#ffd23f", acento2: "#ff4d5a", silueta: false },
+  fantasma: { id: "fantasma", Hero: HeroFantasma, Alt: ALTS.fantasma, Fondo: FONDOS.fantasma, acento1: "#8e9cff", acento2: "#9b7bff", silueta: false },
+  lupa: { id: "lupa", Hero: HeroLupa, Alt: ALTS.lupa, Fondo: FONDOS.lupa, acento1: "#4dd8ff", acento2: "#ffd23f", silueta: false },
+  ...TEMAS_NUEVOS,
 };
 
 // Palabras clave (sin acentos) -> tema visual. El primero que coincide gana.
@@ -543,7 +549,15 @@ const REGLAS: [string, RegExp][] = [
   ["pez", /\bpez\b|\bpeces\b|tiburon|ballena|delfin|pulpo|medusa|tortuga|sirena|marin|oceano|\bmar\b|\brio\b|pescado|anfibio|\brana\b/],
   ["gato", /\bgato\b|\bgata\b|\bgatos\b|felino|tigre|\bleon\b|pantera/],
   ["perro", /perro|lobo|zorro|cachorro/],
-  ["huella", /toro|vaca|elefante|\braton\b|\bratones\b|avestruc|lemming|camaleon|\boso\b|\bosos\b|gorila|pinguino|\bmono\b|caballo|oveja|cerdo|ciervo|jirafa|animal|mascota|pajaro|\bave\b|abeja|hormiga|mosca|escarabajo|mariposa/],
+  ["elefante", /elefante|mamut/],
+  ["toro", /toro|vaca|bisonte|buey|ganado/],
+  ["camaleon", /camaleon/],
+  ["pinguino", /pinguino/],
+  ["raton", /raton|ratones|lemming|hamster|roedor/],
+  ["oso", /\boso\b|\bosos\b/],
+  ["mono", /gorila|\bmono\b|\bmonos\b|chimpance|orangutan/],
+  ["ave", /avestruz|avestruc|pajaro|\bave\b|\baves\b|aguila|cuervo|loro|gallina|pollo/],
+  ["huella", /caballo|oveja|cerdo|ciervo|jirafa|conejo|animal|mascota|abeja|hormiga|mosca|escarabajo|mariposa/],
   ["espacio", /espacio|\bluna\b|\bsol\b|estrella|galaxia|universo|planeta|agujeros? negros?|ovni|alien|marte|jupiter|saturno|cometa|asteroide|astronauta|eclipse|gravedad cero|via lactea|cosmos|nasa|orbit/],
   ["cerebro", /idioma|esperanto|espanol\b/],
   ["tierra", /\btierra\b|globo terraqueo|continente|polo norte|polo sur|ecuador|\bmapa\b|\bpais\b|mundo|geografia|bermudas|lago ness|terremoto|volcan|clima/],

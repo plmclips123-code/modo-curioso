@@ -22,3 +22,7 @@ temp/
 .DS_Store
 Thumbs.db
 vista.png
+
+# Audio propio de los videos (musica y efectos de sonido)
+!animacion/public/audio/
+!animacion/public/audio/*.wav
