@@ -356,7 +356,8 @@ const MythScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words }) 
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
-  const { Hero, Alt } = useTema();
+  const { Hero, Alt, Alt2 } = useTema();
+  const AltHero = Alt2 || Alt;
   const [kM, kR, n1, n2] = allocate([scene.title || "MITO", scene.subtitle || "REALIDAD", scene.lines?.[0] || "10%", scene.lines?.[1] || "100%"]);
   const tMyth = at(words, ["diez", "solo", "mito", "apagado", "10"], 0.26, dur);
   const tTruth = at(words, ["todo", "realidad", "cien", "activo", "100"], 0.56, dur);
@@ -388,7 +389,7 @@ const MythScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words }) 
       <Sfx at={tMyth} name="buzz" vol={0.3} />
       <Sfx at={tTruth} name="ding" vol={0.42} />
       <Hero x={540} y={880} size={470} dim={0.25 * (1 - truthRamp)} glow={glow} glowColor={truthRamp > 0.3 ? C.cyan : C.yellow} lit={lit} scale={0.86 + 0.14 * inP + 0.05 * (truthRaw - truthRamp)} opacity={1 - truthRamp} t={t} />
-      {truthRamp > 0.001 && <Alt x={540} y={880} size={470} glow={glow} glowColor={C.cyan} lit={lit} scale={0.86 + 0.05 * (truthRaw - truthRamp)} opacity={Math.min(1, truthRamp * 1.6)} t={t} />}
+      {truthRamp > 0.001 && <AltHero x={540} y={880} size={470} glow={glow} glowColor={C.cyan} lit={lit} scale={0.86 + 0.05 * (truthRaw - truthRamp)} opacity={Math.min(1, truthRamp * 1.6)} t={t} />}
       <div style={{ position: "absolute", top: 1194, left: 0, right: 0, height: 170, display: "flex", justifyContent: "center", alignItems: "center", gap: 120, ...strokeText }}>
         {n1 && (
           <div style={{ position: "relative", fontSize: 112, fontWeight: 900, color: C.red, opacity: t >= tMyth ? Math.min(1, mythP * 2) * (1 - 0.65 * truthRamp) : 0, transform: `scale(${0.5 + 0.5 * mythP - 0.12 * truthRamp})` }}>
@@ -473,7 +474,8 @@ const ScanStepsScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, word
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
-  const { Hero, Alt, silueta } = useTema();
+  const { Hero, Alt, Alt2, silueta } = useTema();
+  const AltHero = Alt2 || Alt;
   const [kicker, ...rawItems] = allocate([scene.title, ...(scene.lines || [])]);
   const items = rawItems.filter(Boolean);
   // El dibujo vuelve al centro. Si el tema tiene cuerpo, el cerebro sale del cuerpo.
@@ -520,7 +522,7 @@ const ScanStepsScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, word
       </svg>
       <Gauge cx={bx} cy={by} r={bs * 0.6} pct={litAvg} color={C.cyan} width={22} opacity={Math.min(1, move) * 0.9} />
       <Hero x={bx} y={by} size={bs} glow={glow} glowColor={C.cyan} lit={lit} opacity={1 - allRamp} t={t} />
-      {allRamp > 0.001 && <Alt x={bx} y={by} size={bs} glow={glow} glowColor={C.cyan} lit={lit} opacity={allRamp} t={t} />}
+      {allRamp > 0.001 && <AltHero x={bx} y={by} size={bs} glow={glow} glowColor={C.cyan} lit={lit} opacity={allRamp} t={t} />}
       {scanOn > 0 && (
         <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", opacity: scanOn }}>
           <rect x={bx - bs * 0.5} y={scanY - 46} width={bs} height={46} fill="url(#scanFade)" opacity={0.35} />
@@ -577,7 +579,8 @@ const CompareScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words 
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
-  const { Hero, Alt } = useTema();
+  const { Hero, Alt, Alt2 } = useTema();
+  const AltHero = Alt2 || Alt;
   const m = (scene.title || "").match(/^(.*?)\s+vs\.?\s+(.*)$/i);
   let kicker = "", leftLabel = "", rightLabel = "";
   if (m) { leftLabel = m[1].trim(); rightLabel = m[2].trim(); }
@@ -610,7 +613,7 @@ const CompareScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words 
       <Gauge cx={lx} cy={ly} r={190} pct={lp * ramp(t, tMyth, 0.45)} color={C.red} width={24} opacity={split} />
       <Gauge cx={rx + rShake} cy={ly} r={190} pct={rp * truthRamp} color={C.yellow} width={24} opacity={split} />
       <Hero x={lx} y={ly} size={bs} dim={leftDim} lit={[0, 0, 0, 0]} t={t} />
-      <Alt x={rx + rShake} y={ly} size={bs} glow={0.12 + 0.45 * truthRamp + 0.06 * Math.sin(t * 5) * truthRamp} glowColor={C.yellow} lit={litRight} scale={1 + 0.05 * (truthRaw - truthRamp)} t={t} />
+      <AltHero x={rx + rShake} y={ly} size={bs} glow={0.12 + 0.45 * truthRamp + 0.06 * Math.sin(t * 5) * truthRamp} glowColor={C.yellow} lit={litRight} scale={1 + 0.05 * (truthRaw - truthRamp)} t={t} />
       <div style={{ position: "absolute", left: 540, top: 850, transform: `translate(-50%, -50%) scale(${0.4 + 0.6 * vsP})`, opacity: Math.min(1, vsP * 2), fontSize: 104, fontWeight: 900, color: C.white, ...strokeText }}>
         VS
       </div>
@@ -635,7 +638,8 @@ const CtaScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words }) =
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
-  const { Hero, Alt } = useTema();
+  const { Hero, Alt, Alt2 } = useTema();
+  const AltHero = Alt2 || Alt;
   const [kicker, sub] = allocate([scene.title || "MODO CURIOSO", scene.subtitle || scene.lines?.[0] || "CADA DÍA"]);
   // Los dos cerebros de la escena anterior se juntan y se vuelven la marca.
   const merge = ramp(t, 0, 0.48, Easing.inOut(Easing.cubic));
@@ -664,7 +668,7 @@ const CtaScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words }) =
       {brainOp > 0.001 && (
         <>
           <Hero x={lx} y={lerp(850, cy, merge)} size={bs} opacity={brainOp} glow={0.2} glowColor={C.yellow} lit={[1, 1, 1, 1]} t={t} />
-          <Alt x={rx} y={lerp(850, cy, merge)} size={bs} opacity={brainOp} glow={0.35} glowColor={C.yellow} lit={[1, 1, 1, 1]} t={t} />
+          <AltHero x={rx} y={lerp(850, cy, merge)} size={bs} opacity={brainOp} glow={0.35} glowColor={C.yellow} lit={[1, 1, 1, 1]} t={t} />
         </>
       )}
       <div style={{ position: "absolute", left: cx - 210, top: cy - 210, width: 420, height: 420, transform: `scale(${(0.5 + 0.5 * badgeP) * beat}) rotate(${(1 - badgeP) * -16}deg)`, opacity: t >= 0.4 ? Math.min(1, morph * 1.6) : 0 }}>
@@ -751,7 +755,8 @@ const TimelineScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const dur = scene.duration;
-  const { Alt } = useTema();
+  const { Alt, Alt2 } = useTema();
+  const AltHero = Alt2 || Alt;
   const [kicker, big, sub] = allocate([scene.title, scene.lines?.[0], scene.lines?.[1]]);
   const barX = 110, barW = 860, barY = 930;
   const p = ramp(t, 0.12, dur * 0.7, Easing.inOut(Easing.cubic));
@@ -765,7 +770,7 @@ const TimelineScene: React.FC<{ scene: Scene; words: Word[] }> = ({ scene, words
       <Kicker text={kicker} y={190} opacity={ramp(t, 0, 0.3)} />
       <Sfx at={tBig} name="pop" vol={0.3} />
       <Sfx at={tSub} name="ding" vol={0.34} />
-      <Alt x={540} y={470} size={180} glow={0.3 + 0.1 * Math.sin(t * 5)} glowColor={C.cyan} scale={0.7 + 0.3 * inP} t={t} />
+      <AltHero x={540} y={470} size={180} glow={0.3 + 0.1 * Math.sin(t * 5)} glowColor={C.cyan} scale={0.7 + 0.3 * inP} t={t} />
       {big && (
         <div style={{ position: "absolute", top: 596, left: 40, right: 40, textAlign: "center", fontSize: 150, fontWeight: 900, color: C.yellow, opacity: t >= tBig ? Math.min(1, bigP * 2) : 0, transform: `scale(${0.4 + 0.6 * bigP})`, whiteSpace: "nowrap", ...strokeText }}>
           {big}

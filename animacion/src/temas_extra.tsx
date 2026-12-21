@@ -766,7 +766,7 @@ const MLinea: MiniShape = ({ c }) => <path d="M-34 0 Q-20 -20 -8 0 T18 0 T40 0" 
 const MPezMini: MiniShape = ({ c }) => <path d="M-28 0 C-14 -18 10 -18 22 0 C10 18 -14 18 -28 0 Z M22 0 L38 -15 L38 15 Z" fill={c} />;
 const MCoronaMini: MiniShape = ({ c }) => <path d="M-30 20 L-34 -14 L-14 2 L0 -24 L14 2 L34 -14 L30 20 Z" fill={c} />;
 
-const P_FONDO: [number, number][] = [[110, 400], [962, 450], [120, 680], [958, 760], [105, 990], [968, 1090], [125, 1280], [960, 1330]];
+const P_FONDO: [number, number][] = [[110, 400], [962, 450], [120, 680], [958, 760], [105, 990], [968, 1090], [125, 1280], [960, 1330], [540, 320], [540, 1600], [260, 520], [820, 1500]];
 
 const Mini: React.FC<{ x: number; y: number; size?: number; t: number; i: number; opacity?: number; children: React.ReactNode }> = ({ x, y, size = 100, t, i, opacity = 1, children }) => {
   const ph = i * 1.7;
@@ -873,3 +873,89 @@ export const TEMAS_NUEVOS = {
   ave: { id: "ave", Hero: HeroAvestruz, Alt: HeroNido, Fondo: FONDOS.ave, acento1: "#ffd23f", acento2: "#7dff9b", silueta: false },
 };
 
+
+// ---------- variantes adicionales (Alt2) para mas variedad ----------
+const SP_CEREBRO2: Spot[] = [[60, 70], [160, 70], [110, 120], [110, 170]];
+const HeroCerebro2: React.FC<HeroProps> = ({ x, y, size = 460, dim, glow, glowColor, lit, nodeColors, scale, rotate, opacity, t = 0 }) => (
+  <HeroBox x={x} y={y} size={size} dim={dim} glow={glow} glowColor={glowColor} scale={scale} rotate={rotate} opacity={opacity}>
+    <g transform={`rotate(${2 * Math.sin(t * 2.4)} 110 100)`}>
+      <path d="M108 30 C92 12 58 12 44 34 C22 32 8 56 18 78 C2 96 10 126 32 134 C34 162 64 178 88 166 C98 176 108 172 108 158 Z" fill="#ffd23f" stroke="#e59b00" strokeWidth="8" strokeLinejoin="round" />
+      <path d="M112 30 C128 12 162 12 176 34 C198 32 212 56 202 78 C218 96 210 126 188 134 C186 162 156 178 132 166 C122 176 112 172 112 158 Z" fill="#ffd23f" stroke="#e59b00" strokeWidth="8" strokeLinejoin="round" />
+      <path d="M100 60 L120 80 L104 96 L124 116 L108 132" fill="none" stroke="#ff4d5a" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+      {[0,1,2].map((i) => {
+        const ph = (t * 0.9 + i * 0.33) % 1;
+        return <circle key={i} cx={170 - ph * 40} cy={60 + i * 30 - ph * 20} r={8} fill="#4dd8ff" opacity={1 - ph} />;
+      })}
+      <Spots pts={SP_CEREBRO2} lit={lit} colors={nodeColors} r={11} />
+    </g>
+  </HeroBox>
+);
+
+const SP_SOL: Spot[] = [[110, 100], [60, 60], [160, 60], [60, 140], [160, 140]];
+const HeroSol: React.FC<HeroProps> = ({ x, y, size = 460, dim, glow, glowColor, lit, nodeColors, scale, rotate, opacity, t = 0 }) => (
+  <HeroBox x={x} y={y} size={size} dim={dim} glow={glow} glowColor={glowColor} scale={scale} rotate={rotate} opacity={opacity}>
+    <g transform={`rotate(${t * 12} 110 100)`}>
+      {Array.from({ length: 12 }).map((_, i) => {
+        const a = (i * Math.PI) / 6;
+        const r1 = 52, r2 = 88 + 12 * Math.abs(Math.sin(t * 4 + i));
+        return <line key={i} x1={110 + Math.cos(a) * r1} y1={100 + Math.sin(a) * r1} x2={110 + Math.cos(a) * r2} y2={100 + Math.sin(a) * r2} stroke="#ffd23f" strokeWidth="10" strokeLinecap="round" />;
+      })}
+      <circle cx="110" cy="100" r="52" fill="#ffd23f" stroke="#e59b00" strokeWidth="8" />
+      <circle cx="110" cy="100" r="38" fill="#ffdf7a" stroke="#e59b00" strokeWidth="6" />
+      <circle cx="96" cy="92" r="6" fill="#a3680a" /><circle cx="124" cy="92" r="6" fill="#a3680a" />
+      <path d="M96 112 Q110 124 124 112" stroke="#a3680a" strokeWidth="6" fill="none" strokeLinecap="round" />
+      <Spots pts={SP_SOL} lit={lit} colors={nodeColors} r={10} />
+    </g>
+  </HeroBox>
+);
+
+const SP_CORAZON2: Spot[] = [[70, 70], [150, 70], [110, 110], [110, 148]];
+const HeroCorazon2: React.FC<HeroProps> = ({ x, y, size = 460, dim, glow, glowColor, lit, nodeColors, scale, rotate, opacity, t = 0 }) => (
+  <HeroBox x={x} y={y} size={size} dim={dim} glow={glow} glowColor={glowColor} scale={scale} rotate={rotate} opacity={opacity}>
+    <g transform={`translate(110 104) scale(${1 + 0.07 * Math.sin(t * 6)}) translate(-110 -104)`}>
+      <path d="M110 172 C 40 126 18 94 18 66 C 18 38 42 24 66 30 C 84 34 100 46 110 62 C 120 46 136 34 154 30 C 178 24 202 38 202 66 C 202 94 180 126 110 172 Z" fill="#ff4d5a" stroke="#a8232f" strokeWidth="8" strokeLinejoin="round" />
+      <polyline points="30,104 62,104 76,78 92,132 108,90 122,112 186,112" fill="none" stroke="#ffffff" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" opacity="0.85" />
+      <Spots pts={SP_CORAZON2} lit={lit} colors={nodeColors} r={11} />
+    </g>
+  </HeroBox>
+);
+
+const SP_COMIDA2: Spot[] = [[80, 90], [140, 90], [110, 130], [110, 50]];
+const HeroComida2: React.FC<HeroProps> = ({ x, y, size = 460, dim, glow, glowColor, lit, nodeColors, scale, rotate, opacity, t = 0 }) => (
+  <HeroBox x={x} y={y} size={size} dim={dim} glow={glow} glowColor={glowColor} scale={scale} rotate={rotate} opacity={opacity}>
+    <g transform={`translate(0 ${4 * Math.sin(t * 3)})`}>
+      <ellipse cx="110" cy="150" rx="70" ry="22" fill="#c98a4b" stroke="#7a4d1f" strokeWidth="7" />
+      <path d="M40 140 C40 100 70 70 110 70 C150 70 180 100 180 140 Z" fill="#f2f5ff" stroke="#8e9cff" strokeWidth="8" strokeLinejoin="round" />
+      {[0,1,2].map((i) => {
+        const ph = (t * 0.7 + i * 0.33) % 1;
+        return <ellipse key={i} cx={70 + i * 34} cy={50 - ph * 40} rx={12} ry={8} fill="#ffffff" opacity={1 - ph} />;
+      })}
+      <circle cx="92" cy="108" r="10" fill="#ff4d5a" /><circle cx="128" cy="112" r="10" fill="#7dff9b" />
+      <Spots pts={SP_COMIDA2} lit={lit} colors={nodeColors} r={10} />
+    </g>
+  </HeroBox>
+);
+
+const SP_TEC2: Spot[] = [[92, 82], [128, 82], [110, 126], [110, 56]];
+const HeroTec2: React.FC<HeroProps> = ({ x, y, size = 460, dim, glow, glowColor, lit, nodeColors, scale, rotate, opacity, t = 0 }) => (
+  <HeroBox x={x} y={y} size={size} dim={dim} glow={glow} glowColor={glowColor} scale={scale} rotate={rotate} opacity={opacity}>
+    <g transform={`translate(0 ${4 * Math.sin(t * 3)})`}>
+      <rect x="52" y="40" width="116" height="120" rx="18" fill="#e8ecff" stroke="#7f8bd6" strokeWidth="8" />
+      <rect x="70" y="60" width="80" height="50" rx="10" fill="#151b54" stroke="#34409a" strokeWidth="5" />
+      {[0,1,2,3].map((i) => {
+        const ph = (t * 0.6 + i * 0.25) % 1;
+        return <rect key={i} x={78 + i * 16} y={68 + ph * 30} width="8" height="14" fill="#4dd8ff" opacity={1 - ph} />;
+      })}
+      <circle cx="92" cy="132" r="8" fill="#ffd23f" /><circle cx="110" cy="132" r="8" fill="#7dff9b" /><circle cx="128" cy="132" r="8" fill="#ff4d5a" />
+      <Spots pts={SP_TEC2} lit={lit} colors={nodeColors} r={10} />
+    </g>
+  </HeroBox>
+);
+
+export const ALT2S: Record<string, React.FC<HeroProps>> = {
+  cerebro: HeroCerebro2,
+  espacio: HeroSol,
+  corazon: HeroCorazon2,
+  comida: HeroComida2,
+  tecnologia: HeroTec2,
+};

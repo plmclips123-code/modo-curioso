@@ -1,6 +1,6 @@
 # Modo Curioso
 
-Canal de YouTube Shorts + Instagram Reels automatizado. Todos los dias se generan y publican 4 Shorts (2 a las 02:00 y 2 a las 14:00, hora Argentina) sobre temas del tipo "cosas que crees que sabes y no".
+Canal de YouTube Shorts + Instagram Reels automatizado. Todos los dias se generan y publican 8 Shorts (2 a las 00:00, 2 a las 06:00, 2 a las 12:00 y 2 a las 18:00, hora Argentina) sobre temas del tipo "cosas que crees que sabes y no".
 
 ## Estructura
 

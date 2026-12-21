@@ -1,152 +1,2252 @@
 [
-  { "id": 1, "categoria": "cerebro", "tema": "Usas solo el 10% de tu cerebro" },
-  { "id": 2, "categoria": "cerebro", "tema": "Los humanos usan solo 3 sentidos" },
-  { "id": 3, "categoria": "cerebro", "tema": "La memoria es como un video que se reproduce" },
-  { "id": 4, "categoria": "cerebro", "tema": "Los zurdos son mas creativos" },
-  { "id": 5, "categoria": "cerebro", "tema": "El alcohol mata neuronas" },
-  { "id": 6, "categoria": "cerebro", "tema": "Dormir 8 horas seguidas es lo natural" },
-  { "id": 7, "categoria": "animales", "tema": "Los peces tienen memoria de 3 segundos" },
-  { "id": 8, "categoria": "animales", "tema": "Los perros ven en blanco y negro" },
-  { "id": 9, "categoria": "animales", "tema": "Los toros se enojan con el color rojo" },
-  { "id": 10, "categoria": "animales", "tema": "Los avestruces entierran la cabeza" },
-  { "id": 11, "categoria": "animales", "tema": "Los murcielagos son ciegos" },
-  { "id": 12, "categoria": "animales", "tema": "Los lemmings se suicidan en masa" },
-  { "id": 13, "categoria": "animales", "tema": "Los gatos siempre caen de pie" },
-  { "id": 14, "categoria": "animales", "tema": "Los elefantes tienen miedo a los ratones" },
-  { "id": 15, "categoria": "animales", "tema": "El camaleon cambia de color para camuflarse" },
-  { "id": 16, "categoria": "animales", "tema": "Los lobos aullan a la luna" },
-  { "id": 17, "categoria": "animales", "tema": "El oro de los peces es de 3 segundos" },
-  { "id": 18, "categoria": "espacio", "tema": "El sol es amarillo" },
-  { "id": 19, "categoria": "espacio", "tema": "Hay gravedad cero en el espacio" },
-  { "id": 20, "categoria": "espacio", "tema": "La Gran Muralla China se ve desde el espacio" },
-  { "id": 21, "categoria": "espacio", "tema": "Los agujeros negros son huecos vacios" },
-  { "id": 22, "categoria": "espacio", "tema": "La luna tiene un lado oscuro permanente" },
-  { "id": 23, "categoria": "espacio", "tema": "Las estrellas titilan porque parpadean" },
-  { "id": 24, "categoria": "espacio", "tema": "El espacio hace frio por la falta de sol" },
-  { "id": 25, "categoria": "historia", "tema": "Napoleon era bajo" },
-  { "id": 26, "categoria": "historia", "tema": "Los vikingos usaban cascos con cuernos" },
-  { "id": 27, "categoria": "historia", "tema": "Colon descubrio que la Tierra era redonda" },
-  { "id": 28, "categoria": "historia", "tema": "Las brujas de Salem fueron quemadas" },
-  { "id": 29, "categoria": "historia", "tema": "Los gladiadores siempre morian" },
-  { "id": 30, "categoria": "historia", "tema": "Los romanos vomitaban en el vomitorium" },
-  { "id": 31, "categoria": "historia", "tema": "Maria Antonieta dijo que coman pasteles" },
-  { "id": 32, "categoria": "historia", "tema": "Los cowboys eran todos blancos" },
-  { "id": 33, "categoria": "historia", "tema": "Los egipcios construyeron las piramides con esclavos" },
-  { "id": 34, "categoria": "ciencia", "tema": "El vidrio es un liquido lento" },
-  { "id": 35, "categoria": "ciencia", "tema": "Los rayos nunca caen dos veces en el mismo lugar" },
-  { "id": 36, "categoria": "ciencia", "tema": "El agua hierve a 100 grados siempre" },
-  { "id": 37, "categoria": "ciencia", "tema": "El diamante es el material mas duro" },
-  { "id": 38, "categoria": "ciencia", "tema": "El oro es el mejor conductor" },
-  { "id": 39, "categoria": "ciencia", "tema": "La sangre es azul dentro del cuerpo" },
-  { "id": 40, "categoria": "ciencia", "tema": "Los humanos tienen 5 sentidos" },
-  { "id": 41, "categoria": "ciencia", "tema": "El atomo es indivisible" },
-  { "id": 42, "categoria": "ciencia", "tema": "La gravedad es una fuerza" },
-  { "id": 43, "categoria": "tecnologia", "tema": "El modo incognito te hace anonimo" },
-  { "id": 44, "categoria": "tecnologia", "tema": "Cargar el celular toda la noche lo rompe" },
-  { "id": 45, "categoria": "tecnologia", "tema": "El WiFi da cancer" },
-  { "id": 46, "categoria": "tecnologia", "tema": "Cerrar apps ahorra bateria" },
-  { "id": 47, "categoria": "tecnologia", "tema": "La RAM limpia hace la PC mas rapida" },
-  { "id": 48, "categoria": "tecnologia", "tema": "Los imanes borran discos duros siempre" },
-  { "id": 49, "categoria": "tecnologia", "tema": "El Bluetooth consume mucha bateria" },
-  { "id": 50, "categoria": "religion", "tema": "Jesus nacio el 25 de diciembre" },
-  { "id": 51, "categoria": "religion", "tema": "La manzana del Eden era una manzana" },
-  { "id": 52, "categoria": "religion", "tema": "Los reyes magos eran tres" },
-  { "id": 53, "categoria": "religion", "tema": "La serpiente hablo en el Genesis" },
-  { "id": 54, "categoria": "religion", "tema": "Jesus tuvo hermanos" },
-  { "id": 55, "categoria": "religion", "tema": "El infierno esta abajo" },
-  { "id": 56, "categoria": "cuerpo", "tema": "Tragas 8 aranas por ano durmiendo" },
-  { "id": 57, "categoria": "cuerpo", "tema": "El pelo y las unas siguen creciendo despues de muerto" },
-  { "id": 58, "categoria": "cuerpo", "tema": "Leer con poca luz dana la vista" },
-  { "id": 59, "categoria": "cuerpo", "tema": "Comer zanahoria mejora la vista" },
-  { "id": 60, "categoria": "cuerpo", "tema": "El pelo se vuelve mas grueso al rasurarse" },
-  { "id": 61, "categoria": "cuerpo", "tema": "El acne viene del chocolate" },
-  { "id": 62, "categoria": "cuerpo", "tema": "El azucar da hiperactividad" },
-  { "id": 63, "categoria": "cuerpo", "tema": "El calcio de la leche fortalece los huesos" },
-  { "id": 64, "categoria": "cuerpo", "tema": "Sudar detoxifica el cuerpo" },
-  { "id": 65, "categoria": "cuerpo", "tema": "El corazon esta a la izquierda" },
-  { "id": 66, "categoria": "comida", "tema": "El sushi es un plato japones tradicional" },
-  { "id": 67, "categoria": "comida", "tema": "La pizza nacio en Italia" },
-  { "id": 68, "categoria": "comida", "tema": "El tequila viene de un cactus" },
-  { "id": 69, "categoria": "comida", "tema": "La zanahoria era naranja siempre" },
-  { "id": 70, "categoria": "comida", "tema": "El tomate es una verdura" },
-  { "id": 71, "categoria": "comida", "tema": "El cafe deshidrata" },
-  { "id": 72, "categoria": "comida", "tema": "La yema es la parte nutritiva del huevo" },
-  { "id": 73, "categoria": "comida", "tema": "El MSG es malo para la salud" },
-  { "id": 74, "categoria": "mitos", "tema": "El karma es una ley fisica" },
-  { "id": 75, "categoria": "mitos", "tema": "Los espejos roban el alma" },
-  { "id": 76, "categoria": "mitos", "tema": "Pasar bajo una escalera trae mala suerte" },
-  { "id": 77, "categoria": "mitos", "tema": "El gato negro da mala suerte" },
-  { "id": 78, "categoria": "mitos", "tema": "Romper un espejo son 7 anos de mala suerte" },
-  { "id": 79, "categoria": "mitos", "tema": "Abrir un paraguas adentro trae mala suerte" },
-  { "id": 80, "categoria": "mitos", "tema": "El numero 13 es de mala suerte" },
-  { "id": 81, "categoria": "tramites", "tema": "El DNI es obligatorio desde siempre" },
-  { "id": 82, "categoria": "tramites", "tema": "La libreta de matrimonio es ley nacional" },
-  { "id": 83, "categoria": "verificacion", "tema": "Los videos virales son reales" },
-  { "id": 84, "categoria": "verificacion", "tema": "Las fotos de Instagram son espontaneas" },
-  { "id": 85, "categoria": "verificacion", "tema": "Los testimonios en TV son verdad" },
-  { "id": 86, "categoria": "deportes", "tema": "El futbol se invento en Inglaterra" },
-  { "id": 87, "categoria": "deportes", "tema": "Los maratonistas corren sin parar" },
-  { "id": 88, "categoria": "deportes", "tema": "El boxeo cansa mas que correr" },
-  { "id": 89, "categoria": "musica", "tema": "El oido absoluto se entrena" },
-  { "id": 90, "categoria": "musica", "tema": "La musica clasica hace mas inteligente" },
-  { "id": 91, "categoria": "musica", "tema": "El rock pesado causa violencia" },
-  { "id": 92, "categoria": "idioma", "tema": "El espanol es el idioma mas hablado" },
-  { "id": 93, "categoria": "idioma", "tema": "El esperanto se habla en algun pais" },
-  { "id": 94, "categoria": "geografia", "tema": "El ecuador es una linea pintada" },
-  { "id": 95, "categoria": "geografia", "tema": "El Polo Norte es tierra firme" },
-  { "id": 96, "categoria": "geografia", "tema": "Los continentes no se mueven" },
-  { "id": 97, "categoria": "economia", "tema": "El dinero viene del oro" },
-  { "id": 98, "categoria": "economia", "tema": "Los ricos pagan mas impuestos proporcionalmente" },
-  { "id": 99, "categoria": "economia", "tema": "El trabajo duro garantiza exito" },
-  { "id": 100, "categoria": "psicologia", "tema": "Los introvertidos son timidos" },
-  { "id": 101, "categoria": "psicologia", "tema": "La depresion es tristeza" },
-  { "id": 102, "categoria": "psicologia", "tema": "Los genios son locos" },
-  { "id": 103, "categoria": "psicologia", "tema": "El coeficiente intelectual mide la inteligencia" },
-  { "id": 104, "categoria": "psicologia", "tema": "Los zurdos son mas inteligentes" },
-  { "id": 105, "categoria": "educacion", "tema": "Los examenes miden lo que sabes" },
-  { "id": 106, "categoria": "educacion", "tema": "La letra cursiva es mas rapida" },
-  { "id": 107, "categoria": "educacion", "tema": "Los ninos aprenden mas rapido" },
-  { "id": 108, "categoria": "salud", "tema": "El desayuno es la comida mas importante" },
-  { "id": 109, "categoria": "salud", "tema": "Beber 8 vasos de agua al dia es necesario" },
-  { "id": 110, "categoria": "salud", "tema": "El frio causa resfrio" },
-  { "id": 111, "categoria": "salud", "tema": "La vitamina C cura el resfrio" },
-  { "id": 112, "categoria": "salud", "tema": "El colesterol es malo" },
-  { "id": 113, "categoria": "salud", "tema": "El gluten es malo para todos" },
-  { "id": 114, "categoria": "salud", "tema": "El desodorante causa cancer" },
-  { "id": 115, "categoria": "salud", "tema": "Los antibioticos curan virus" },
-  { "id": 116, "categoria": "salud", "tema": "El azucar moreno es mas sano" },
-  { "id": 117, "categoria": "salud", "tema": "El pan integral es siempre sano" },
-  { "id": 118, "categoria": "naturaleza", "tema": "Los cactus solo crecen en el desierto" },
-  { "id": 119, "categoria": "naturaleza", "tema": "Los arboles producen oxigeno de noche" },
-  { "id": 120, "categoria": "naturaleza", "tema": "El bambu es un arbol" },
-  { "id": 121, "categoria": "arte", "tema": "El arte abstracto no requiere talento" },
-  { "id": 122, "categoria": "arte", "tema": "Los artistas son pobres" },
-  { "id": 123, "categoria": "arte", "tema": "El arte moderno es reciente" },
-  { "id": 124, "categoria": "cine", "tema": "Los actores hacen sus propias escenas" },
-  { "id": 125, "categoria": "cine", "tema": "El cine mudo era silencioso" },
-  { "id": 126, "categoria": "politica", "tema": "La democracia es el mejor sistema" },
-  { "id": 127, "categoria": "politica", "tema": "Los politicos son todos corruptos" },
-  { "id": 128, "categoria": "politica", "tema": "El comunismo nunca funciono" },
-  { "id": 129, "categoria": "leyendas", "tema": "El monstruo del lago Ness existe" },
-  { "id": 130, "categoria": "leyendas", "tema": "Los OVNIs son naves alienigenas" },
-  { "id": 131, "categoria": "leyendas", "tema": "El triangulo de las Bermudas traga barcos" },
-  { "id": 132, "categoria": "leyendas", "tema": "El pie grande existe" },
-  { "id": 133, "categoria": "fisica", "tema": "Los objetos pesados caen mas rapido" },
-  { "id": 134, "categoria": "fisica", "tema": "El sonido viaja mas rapido en el vacio" },
-  { "id": 135, "categoria": "fisica", "tema": "La fuerza centrifuga existe" },
-  { "id": 136, "categoria": "quimica", "tema": "El agua es H2O siempre" },
-  { "id": 137, "categoria": "quimica", "tema": "El oro se puede crear" },
-  { "id": 138, "categoria": "matematica", "tema": "El 0.999... es menor que 1" },
-  { "id": 139, "categoria": "matematica", "tema": "La division por cero da infinito" },
-  { "id": 140, "categoria": "matematica", "tema": "Pi es exactamente 22/7" },
-  { "id": 141, "categoria": "animales", "tema": "Los tiburones huelen sangre a kilometros" },
-  { "id": 142, "categoria": "animales", "tema": "Las aranas son insectos" },
-  { "id": 143, "categoria": "animales", "tema": "Los delfines son peces" },
-  { "id": 144, "categoria": "animales", "tema": "Las ballenas escupen agua por el espiraculo" },
-  { "id": 145, "categoria": "animales", "tema": "Los pinguinos solo viven en el Polo Sur" },
-  { "id": 146, "categoria": "animales", "tema": "Las serpientes hipnotizan a sus presas" },
-  { "id": 147, "categoria": "animales", "tema": "Los camaleones son lentos" },
-  { "id": 148, "categoria": "animales", "tema": "Los buhos giran la cabeza 360 grados" },
-  { "id": 149, "categoria": "animales", "tema": "Los osos hibernan profundamente" },
-  { "id": 150, "categoria": "animales", "tema": "Los gorilas son agresivos" }
+  {
+    "id": 1,
+    "categoria": "cerebro",
+    "tema": "Usas solo el 10% de tu cerebro"
+  },
+  {
+    "id": 2,
+    "categoria": "cerebro",
+    "tema": "Los humanos usan solo 3 sentidos"
+  },
+  {
+    "id": 3,
+    "categoria": "cerebro",
+    "tema": "La memoria es como un video que se reproduce"
+  },
+  {
+    "id": 4,
+    "categoria": "cerebro",
+    "tema": "Los zurdos son mas creativos"
+  },
+  {
+    "id": 5,
+    "categoria": "cerebro",
+    "tema": "El alcohol mata neuronas"
+  },
+  {
+    "id": 6,
+    "categoria": "cerebro",
+    "tema": "Dormir 8 horas seguidas es lo natural"
+  },
+  {
+    "id": 7,
+    "categoria": "animales",
+    "tema": "Los peces tienen memoria de 3 segundos"
+  },
+  {
+    "id": 8,
+    "categoria": "animales",
+    "tema": "Los perros ven en blanco y negro"
+  },
+  {
+    "id": 9,
+    "categoria": "animales",
+    "tema": "Los toros se enojan con el color rojo"
+  },
+  {
+    "id": 10,
+    "categoria": "animales",
+    "tema": "Los avestruces entierran la cabeza"
+  },
+  {
+    "id": 11,
+    "categoria": "animales",
+    "tema": "Los murcielagos son ciegos"
+  },
+  {
+    "id": 12,
+    "categoria": "animales",
+    "tema": "Los lemmings se suicidan en masa"
+  },
+  {
+    "id": 13,
+    "categoria": "animales",
+    "tema": "Los gatos siempre caen de pie"
+  },
+  {
+    "id": 14,
+    "categoria": "animales",
+    "tema": "Los elefantes tienen miedo a los ratones"
+  },
+  {
+    "id": 15,
+    "categoria": "animales",
+    "tema": "El camaleon cambia de color para camuflarse"
+  },
+  {
+    "id": 16,
+    "categoria": "animales",
+    "tema": "Los lobos aullan a la luna"
+  },
+  {
+    "id": 17,
+    "categoria": "animales",
+    "tema": "El oro de los peces es de 3 segundos"
+  },
+  {
+    "id": 18,
+    "categoria": "espacio",
+    "tema": "El sol es amarillo"
+  },
+  {
+    "id": 19,
+    "categoria": "espacio",
+    "tema": "Hay gravedad cero en el espacio"
+  },
+  {
+    "id": 20,
+    "categoria": "espacio",
+    "tema": "La Gran Muralla China se ve desde el espacio"
+  },
+  {
+    "id": 21,
+    "categoria": "espacio",
+    "tema": "Los agujeros negros son huecos vacios"
+  },
+  {
+    "id": 22,
+    "categoria": "espacio",
+    "tema": "La luna tiene un lado oscuro permanente"
+  },
+  {
+    "id": 23,
+    "categoria": "espacio",
+    "tema": "Las estrellas titilan porque parpadean"
+  },
+  {
+    "id": 24,
+    "categoria": "espacio",
+    "tema": "El espacio hace frio por la falta de sol"
+  },
+  {
+    "id": 25,
+    "categoria": "historia",
+    "tema": "Napoleon era bajo"
+  },
+  {
+    "id": 26,
+    "categoria": "historia",
+    "tema": "Los vikingos usaban cascos con cuernos"
+  },
+  {
+    "id": 27,
+    "categoria": "historia",
+    "tema": "Colon descubrio que la Tierra era redonda"
+  },
+  {
+    "id": 28,
+    "categoria": "historia",
+    "tema": "Las brujas de Salem fueron quemadas"
+  },
+  {
+    "id": 29,
+    "categoria": "historia",
+    "tema": "Los gladiadores siempre morian"
+  },
+  {
+    "id": 30,
+    "categoria": "historia",
+    "tema": "Los romanos vomitaban en el vomitorium"
+  },
+  {
+    "id": 31,
+    "categoria": "historia",
+    "tema": "Maria Antonieta dijo que coman pasteles"
+  },
+  {
+    "id": 32,
+    "categoria": "historia",
+    "tema": "Los cowboys eran todos blancos"
+  },
+  {
+    "id": 33,
+    "categoria": "historia",
+    "tema": "Los egipcios construyeron las piramides con esclavos"
+  },
+  {
+    "id": 34,
+    "categoria": "ciencia",
+    "tema": "El vidrio es un liquido lento"
+  },
+  {
+    "id": 35,
+    "categoria": "ciencia",
+    "tema": "Los rayos nunca caen dos veces en el mismo lugar"
+  },
+  {
+    "id": 36,
+    "categoria": "ciencia",
+    "tema": "El agua hierve a 100 grados siempre"
+  },
+  {
+    "id": 37,
+    "categoria": "ciencia",
+    "tema": "El diamante es el material mas duro"
+  },
+  {
+    "id": 38,
+    "categoria": "ciencia",
+    "tema": "El oro es el mejor conductor"
+  },
+  {
+    "id": 39,
+    "categoria": "ciencia",
+    "tema": "La sangre es azul dentro del cuerpo"
+  },
+  {
+    "id": 40,
+    "categoria": "ciencia",
+    "tema": "Los humanos tienen 5 sentidos"
+  },
+  {
+    "id": 41,
+    "categoria": "ciencia",
+    "tema": "El atomo es indivisible"
+  },
+  {
+    "id": 42,
+    "categoria": "ciencia",
+    "tema": "La gravedad es una fuerza"
+  },
+  {
+    "id": 43,
+    "categoria": "tecnologia",
+    "tema": "El modo incognito te hace anonimo"
+  },
+  {
+    "id": 44,
+    "categoria": "tecnologia",
+    "tema": "Cargar el celular toda la noche lo rompe"
+  },
+  {
+    "id": 45,
+    "categoria": "tecnologia",
+    "tema": "El WiFi da cancer"
+  },
+  {
+    "id": 46,
+    "categoria": "tecnologia",
+    "tema": "Cerrar apps ahorra bateria"
+  },
+  {
+    "id": 47,
+    "categoria": "tecnologia",
+    "tema": "La RAM limpia hace la PC mas rapida"
+  },
+  {
+    "id": 48,
+    "categoria": "tecnologia",
+    "tema": "Los imanes borran discos duros siempre"
+  },
+  {
+    "id": 49,
+    "categoria": "tecnologia",
+    "tema": "El Bluetooth consume mucha bateria"
+  },
+  {
+    "id": 50,
+    "categoria": "religion",
+    "tema": "Jesus nacio el 25 de diciembre"
+  },
+  {
+    "id": 51,
+    "categoria": "religion",
+    "tema": "La manzana del Eden era una manzana"
+  },
+  {
+    "id": 52,
+    "categoria": "religion",
+    "tema": "Los reyes magos eran tres"
+  },
+  {
+    "id": 53,
+    "categoria": "religion",
+    "tema": "La serpiente hablo en el Genesis"
+  },
+  {
+    "id": 54,
+    "categoria": "religion",
+    "tema": "Jesus tuvo hermanos"
+  },
+  {
+    "id": 55,
+    "categoria": "religion",
+    "tema": "El infierno esta abajo"
+  },
+  {
+    "id": 56,
+    "categoria": "cuerpo",
+    "tema": "Tragas 8 aranas por ano durmiendo"
+  },
+  {
+    "id": 57,
+    "categoria": "cuerpo",
+    "tema": "El pelo y las unas siguen creciendo despues de muerto"
+  },
+  {
+    "id": 58,
+    "categoria": "cuerpo",
+    "tema": "Leer con poca luz dana la vista"
+  },
+  {
+    "id": 59,
+    "categoria": "cuerpo",
+    "tema": "Comer zanahoria mejora la vista"
+  },
+  {
+    "id": 60,
+    "categoria": "cuerpo",
+    "tema": "El pelo se vuelve mas grueso al rasurarse"
+  },
+  {
+    "id": 61,
+    "categoria": "cuerpo",
+    "tema": "El acne viene del chocolate"
+  },
+  {
+    "id": 62,
+    "categoria": "cuerpo",
+    "tema": "El azucar da hiperactividad"
+  },
+  {
+    "id": 63,
+    "categoria": "cuerpo",
+    "tema": "El calcio de la leche fortalece los huesos"
+  },
+  {
+    "id": 64,
+    "categoria": "cuerpo",
+    "tema": "Sudar detoxifica el cuerpo"
+  },
+  {
+    "id": 65,
+    "categoria": "cuerpo",
+    "tema": "El corazon esta a la izquierda"
+  },
+  {
+    "id": 66,
+    "categoria": "comida",
+    "tema": "El sushi es un plato japones tradicional"
+  },
+  {
+    "id": 67,
+    "categoria": "comida",
+    "tema": "La pizza nacio en Italia"
+  },
+  {
+    "id": 68,
+    "categoria": "comida",
+    "tema": "El tequila viene de un cactus"
+  },
+  {
+    "id": 69,
+    "categoria": "comida",
+    "tema": "La zanahoria era naranja siempre"
+  },
+  {
+    "id": 70,
+    "categoria": "comida",
+    "tema": "El tomate es una verdura"
+  },
+  {
+    "id": 71,
+    "categoria": "comida",
+    "tema": "El cafe deshidrata"
+  },
+  {
+    "id": 72,
+    "categoria": "comida",
+    "tema": "La yema es la parte nutritiva del huevo"
+  },
+  {
+    "id": 73,
+    "categoria": "comida",
+    "tema": "El MSG es malo para la salud"
+  },
+  {
+    "id": 74,
+    "categoria": "mitos",
+    "tema": "El karma es una ley fisica"
+  },
+  {
+    "id": 75,
+    "categoria": "mitos",
+    "tema": "Los espejos roban el alma"
+  },
+  {
+    "id": 76,
+    "categoria": "mitos",
+    "tema": "Pasar bajo una escalera trae mala suerte"
+  },
+  {
+    "id": 77,
+    "categoria": "mitos",
+    "tema": "El gato negro da mala suerte"
+  },
+  {
+    "id": 78,
+    "categoria": "mitos",
+    "tema": "Romper un espejo son 7 anos de mala suerte"
+  },
+  {
+    "id": 79,
+    "categoria": "mitos",
+    "tema": "Abrir un paraguas adentro trae mala suerte"
+  },
+  {
+    "id": 80,
+    "categoria": "mitos",
+    "tema": "El numero 13 es de mala suerte"
+  },
+  {
+    "id": 81,
+    "categoria": "tramites",
+    "tema": "El DNI es obligatorio desde siempre"
+  },
+  {
+    "id": 82,
+    "categoria": "tramites",
+    "tema": "La libreta de matrimonio es ley nacional"
+  },
+  {
+    "id": 83,
+    "categoria": "verificacion",
+    "tema": "Los videos virales son reales"
+  },
+  {
+    "id": 84,
+    "categoria": "verificacion",
+    "tema": "Las fotos de Instagram son espontaneas"
+  },
+  {
+    "id": 85,
+    "categoria": "verificacion",
+    "tema": "Los testimonios en TV son verdad"
+  },
+  {
+    "id": 86,
+    "categoria": "deportes",
+    "tema": "El futbol se invento en Inglaterra"
+  },
+  {
+    "id": 87,
+    "categoria": "deportes",
+    "tema": "Los maratonistas corren sin parar"
+  },
+  {
+    "id": 88,
+    "categoria": "deportes",
+    "tema": "El boxeo cansa mas que correr"
+  },
+  {
+    "id": 89,
+    "categoria": "musica",
+    "tema": "El oido absoluto se entrena"
+  },
+  {
+    "id": 90,
+    "categoria": "musica",
+    "tema": "La musica clasica hace mas inteligente"
+  },
+  {
+    "id": 91,
+    "categoria": "musica",
+    "tema": "El rock pesado causa violencia"
+  },
+  {
+    "id": 92,
+    "categoria": "idioma",
+    "tema": "El espanol es el idioma mas hablado"
+  },
+  {
+    "id": 93,
+    "categoria": "idioma",
+    "tema": "El esperanto se habla en algun pais"
+  },
+  {
+    "id": 94,
+    "categoria": "geografia",
+    "tema": "El ecuador es una linea pintada"
+  },
+  {
+    "id": 95,
+    "categoria": "geografia",
+    "tema": "El Polo Norte es tierra firme"
+  },
+  {
+    "id": 96,
+    "categoria": "geografia",
+    "tema": "Los continentes no se mueven"
+  },
+  {
+    "id": 97,
+    "categoria": "economia",
+    "tema": "El dinero viene del oro"
+  },
+  {
+    "id": 98,
+    "categoria": "economia",
+    "tema": "Los ricos pagan mas impuestos proporcionalmente"
+  },
+  {
+    "id": 99,
+    "categoria": "economia",
+    "tema": "El trabajo duro garantiza exito"
+  },
+  {
+    "id": 100,
+    "categoria": "psicologia",
+    "tema": "Los introvertidos son timidos"
+  },
+  {
+    "id": 101,
+    "categoria": "psicologia",
+    "tema": "La depresion es tristeza"
+  },
+  {
+    "id": 102,
+    "categoria": "psicologia",
+    "tema": "Los genios son locos"
+  },
+  {
+    "id": 103,
+    "categoria": "psicologia",
+    "tema": "El coeficiente intelectual mide la inteligencia"
+  },
+  {
+    "id": 104,
+    "categoria": "psicologia",
+    "tema": "Los zurdos son mas inteligentes"
+  },
+  {
+    "id": 105,
+    "categoria": "educacion",
+    "tema": "Los examenes miden lo que sabes"
+  },
+  {
+    "id": 106,
+    "categoria": "educacion",
+    "tema": "La letra cursiva es mas rapida"
+  },
+  {
+    "id": 107,
+    "categoria": "educacion",
+    "tema": "Los ninos aprenden mas rapido"
+  },
+  {
+    "id": 108,
+    "categoria": "salud",
+    "tema": "El desayuno es la comida mas importante"
+  },
+  {
+    "id": 109,
+    "categoria": "salud",
+    "tema": "Beber 8 vasos de agua al dia es necesario"
+  },
+  {
+    "id": 110,
+    "categoria": "salud",
+    "tema": "El frio causa resfrio"
+  },
+  {
+    "id": 111,
+    "categoria": "salud",
+    "tema": "La vitamina C cura el resfrio"
+  },
+  {
+    "id": 112,
+    "categoria": "salud",
+    "tema": "El colesterol es malo"
+  },
+  {
+    "id": 113,
+    "categoria": "salud",
+    "tema": "El gluten es malo para todos"
+  },
+  {
+    "id": 114,
+    "categoria": "salud",
+    "tema": "El desodorante causa cancer"
+  },
+  {
+    "id": 115,
+    "categoria": "salud",
+    "tema": "Los antibioticos curan virus"
+  },
+  {
+    "id": 116,
+    "categoria": "salud",
+    "tema": "El azucar moreno es mas sano"
+  },
+  {
+    "id": 117,
+    "categoria": "salud",
+    "tema": "El pan integral es siempre sano"
+  },
+  {
+    "id": 118,
+    "categoria": "naturaleza",
+    "tema": "Los cactus solo crecen en el desierto"
+  },
+  {
+    "id": 119,
+    "categoria": "naturaleza",
+    "tema": "Los arboles producen oxigeno de noche"
+  },
+  {
+    "id": 120,
+    "categoria": "naturaleza",
+    "tema": "El bambu es un arbol"
+  },
+  {
+    "id": 121,
+    "categoria": "arte",
+    "tema": "El arte abstracto no requiere talento"
+  },
+  {
+    "id": 122,
+    "categoria": "arte",
+    "tema": "Los artistas son pobres"
+  },
+  {
+    "id": 123,
+    "categoria": "arte",
+    "tema": "El arte moderno es reciente"
+  },
+  {
+    "id": 124,
+    "categoria": "cine",
+    "tema": "Los actores hacen sus propias escenas"
+  },
+  {
+    "id": 125,
+    "categoria": "cine",
+    "tema": "El cine mudo era silencioso"
+  },
+  {
+    "id": 126,
+    "categoria": "politica",
+    "tema": "La democracia es el mejor sistema"
+  },
+  {
+    "id": 127,
+    "categoria": "politica",
+    "tema": "Los politicos son todos corruptos"
+  },
+  {
+    "id": 128,
+    "categoria": "politica",
+    "tema": "El comunismo nunca funciono"
+  },
+  {
+    "id": 129,
+    "categoria": "leyendas",
+    "tema": "El monstruo del lago Ness existe"
+  },
+  {
+    "id": 130,
+    "categoria": "leyendas",
+    "tema": "Los OVNIs son naves alienigenas"
+  },
+  {
+    "id": 131,
+    "categoria": "leyendas",
+    "tema": "El triangulo de las Bermudas traga barcos"
+  },
+  {
+    "id": 132,
+    "categoria": "leyendas",
+    "tema": "El pie grande existe"
+  },
+  {
+    "id": 133,
+    "categoria": "fisica",
+    "tema": "Los objetos pesados caen mas rapido"
+  },
+  {
+    "id": 134,
+    "categoria": "fisica",
+    "tema": "El sonido viaja mas rapido en el vacio"
+  },
+  {
+    "id": 135,
+    "categoria": "fisica",
+    "tema": "La fuerza centrifuga existe"
+  },
+  {
+    "id": 136,
+    "categoria": "quimica",
+    "tema": "El agua es H2O siempre"
+  },
+  {
+    "id": 137,
+    "categoria": "quimica",
+    "tema": "El oro se puede crear"
+  },
+  {
+    "id": 138,
+    "categoria": "matematica",
+    "tema": "El 0.999... es menor que 1"
+  },
+  {
+    "id": 139,
+    "categoria": "matematica",
+    "tema": "La division por cero da infinito"
+  },
+  {
+    "id": 140,
+    "categoria": "matematica",
+    "tema": "Pi es exactamente 22/7"
+  },
+  {
+    "id": 141,
+    "categoria": "animales",
+    "tema": "Los tiburones huelen sangre a kilometros"
+  },
+  {
+    "id": 142,
+    "categoria": "animales",
+    "tema": "Las aranas son insectos"
+  },
+  {
+    "id": 143,
+    "categoria": "animales",
+    "tema": "Los delfines son peces"
+  },
+  {
+    "id": 144,
+    "categoria": "animales",
+    "tema": "Las ballenas escupen agua por el espiraculo"
+  },
+  {
+    "id": 145,
+    "categoria": "animales",
+    "tema": "Los pinguinos solo viven en el Polo Sur"
+  },
+  {
+    "id": 146,
+    "categoria": "animales",
+    "tema": "Las serpientes hipnotizan a sus presas"
+  },
+  {
+    "id": 147,
+    "categoria": "animales",
+    "tema": "Los camaleones son lentos"
+  },
+  {
+    "id": 148,
+    "categoria": "animales",
+    "tema": "Los buhos giran la cabeza 360 grados"
+  },
+  {
+    "id": 149,
+    "categoria": "animales",
+    "tema": "Los osos hibernan profundamente"
+  },
+  {
+    "id": 150,
+    "categoria": "animales",
+    "tema": "Los gorilas son agresivos"
+  },
+  {
+    "id": 151,
+    "categoria": "cerebro",
+    "tema": "El inteligencia se puede entrenar como un musculo"
+  },
+  {
+    "id": 152,
+    "categoria": "cerebro",
+    "tema": "El cerebro se puede entrenar como un musculo"
+  },
+  {
+    "id": 153,
+    "categoria": "cerebro",
+    "tema": "Los estres tienen memoria fotografica"
+  },
+  {
+    "id": 154,
+    "categoria": "cerebro",
+    "tema": "Los concentracion tienen memoria fotografica"
+  },
+  {
+    "id": 155,
+    "categoria": "cerebro",
+    "tema": "El concentracion funciona mejor en la oscuridad"
+  },
+  {
+    "id": 156,
+    "categoria": "cerebro",
+    "tema": "El neuronas funciona mejor en la oscuridad"
+  },
+  {
+    "id": 157,
+    "categoria": "cerebro",
+    "tema": "Los inteligencia se regeneran cada noche"
+  },
+  {
+    "id": 158,
+    "categoria": "cerebro",
+    "tema": "Los voluntad se regeneran cada noche"
+  },
+  {
+    "id": 159,
+    "categoria": "cerebro",
+    "tema": "El sueno se cansa si se usa mucho"
+  },
+  {
+    "id": 160,
+    "categoria": "cerebro",
+    "tema": "El conciencia se cansa si se usa mucho"
+  },
+  {
+    "id": 161,
+    "categoria": "cerebro",
+    "tema": "Los creatividad se activan con musica"
+  },
+  {
+    "id": 162,
+    "categoria": "cerebro",
+    "tema": "Los memoria se activan con musica"
+  },
+  {
+    "id": 163,
+    "categoria": "cerebro",
+    "tema": "El cerebro aprende mas de noche"
+  },
+  {
+    "id": 164,
+    "categoria": "cerebro",
+    "tema": "El sueno aprende mas de noche"
+  },
+  {
+    "id": 165,
+    "categoria": "cerebro",
+    "tema": "Los lenguaje se bloquean por el estres"
+  },
+  {
+    "id": 166,
+    "categoria": "cerebro",
+    "tema": "Los concentracion se bloquean por el estres"
+  },
+  {
+    "id": 167,
+    "categoria": "cerebro",
+    "tema": "El motivacion recuerda todo lo que escucha"
+  },
+  {
+    "id": 168,
+    "categoria": "cerebro",
+    "tema": "El instinto recuerda todo lo que escucha"
+  },
+  {
+    "id": 169,
+    "categoria": "cerebro",
+    "tema": "Los cerebro funcionan al 100 por ciento al nacer"
+  },
+  {
+    "id": 170,
+    "categoria": "cerebro",
+    "tema": "Los voluntad funcionan al 100 por ciento al nacer"
+  },
+  {
+    "id": 171,
+    "categoria": "animales",
+    "tema": "Los lemmings duermen con un ojo abierto"
+  },
+  {
+    "id": 172,
+    "categoria": "animales",
+    "tema": "Los ballenas duermen con un ojo abierto"
+  },
+  {
+    "id": 173,
+    "categoria": "animales",
+    "tema": "Los pinguinos entienden las palabras humanas"
+  },
+  {
+    "id": 174,
+    "categoria": "animales",
+    "tema": "Los elefantes entienden las palabras humanas"
+  },
+  {
+    "id": 175,
+    "categoria": "animales",
+    "tema": "Los osos sienten emociones complejas"
+  },
+  {
+    "id": 176,
+    "categoria": "animales",
+    "tema": "Los delfines sienten emociones complejas"
+  },
+  {
+    "id": 177,
+    "categoria": "animales",
+    "tema": "Los camaleones se comunican por telepatia"
+  },
+  {
+    "id": 178,
+    "categoria": "animales",
+    "tema": "Los perros se comunican por telepatia"
+  },
+  {
+    "id": 179,
+    "categoria": "animales",
+    "tema": "Los murcielagos ven colores que los humanos no"
+  },
+  {
+    "id": 180,
+    "categoria": "animales",
+    "tema": "Los pinguinos ven colores que los humanos no"
+  },
+  {
+    "id": 181,
+    "categoria": "animales",
+    "tema": "Los aranas tienen memoria de por vida"
+  },
+  {
+    "id": 182,
+    "categoria": "animales",
+    "tema": "Los camaleones tienen memoria de por vida"
+  },
+  {
+    "id": 183,
+    "categoria": "animales",
+    "tema": "Los aves cazan en grupo siempre"
+  },
+  {
+    "id": 184,
+    "categoria": "animales",
+    "tema": "Los lemmings cazan en grupo siempre"
+  },
+  {
+    "id": 185,
+    "categoria": "animales",
+    "tema": "Los aranas son mas inteligentes de lo que parece"
+  },
+  {
+    "id": 186,
+    "categoria": "animales",
+    "tema": "Los toros son mas inteligentes de lo que parece"
+  },
+  {
+    "id": 187,
+    "categoria": "animales",
+    "tema": "Los peces migran por instinto exacto"
+  },
+  {
+    "id": 188,
+    "categoria": "animales",
+    "tema": "Los buho migran por instinto exacto"
+  },
+  {
+    "id": 189,
+    "categoria": "animales",
+    "tema": "Los toros nunca olvidan una cara"
+  },
+  {
+    "id": 190,
+    "categoria": "animales",
+    "tema": "Los serpientes nunca olvidan una cara"
+  },
+  {
+    "id": 191,
+    "categoria": "espacio",
+    "tema": "El Saturno tiene gravedad propia"
+  },
+  {
+    "id": 192,
+    "categoria": "espacio",
+    "tema": "El astronauta tiene gravedad propia"
+  },
+  {
+    "id": 193,
+    "categoria": "espacio",
+    "tema": "El universo es mas frio que el espacio"
+  },
+  {
+    "id": 194,
+    "categoria": "espacio",
+    "tema": "El luna es mas frio que el espacio"
+  },
+  {
+    "id": 195,
+    "categoria": "espacio",
+    "tema": "El via lactea se puede ver a simple vista"
+  },
+  {
+    "id": 196,
+    "categoria": "espacio",
+    "tema": "El orbita se puede ver a simple vista"
+  },
+  {
+    "id": 197,
+    "categoria": "espacio",
+    "tema": "El planetas esta mas cerca de lo que crees"
+  },
+  {
+    "id": 198,
+    "categoria": "espacio",
+    "tema": "El eclipse esta mas cerca de lo que crees"
+  },
+  {
+    "id": 199,
+    "categoria": "espacio",
+    "tema": "El estrellas gira mas rapido que la Tierra"
+  },
+  {
+    "id": 200,
+    "categoria": "espacio",
+    "tema": "El orbita gira mas rapido que la Tierra"
+  },
+  {
+    "id": 201,
+    "categoria": "espacio",
+    "tema": "El Marte tiene atmosfera propia"
+  },
+  {
+    "id": 202,
+    "categoria": "espacio",
+    "tema": "El astronauta tiene atmosfera propia"
+  },
+  {
+    "id": 203,
+    "categoria": "espacio",
+    "tema": "El Saturno es mas grande que el Sol"
+  },
+  {
+    "id": 204,
+    "categoria": "espacio",
+    "tema": "El satelite es mas grande que el Sol"
+  },
+  {
+    "id": 205,
+    "categoria": "espacio",
+    "tema": "El asteroides se mueve por el espacio"
+  },
+  {
+    "id": 206,
+    "categoria": "espacio",
+    "tema": "El estrellas se mueve por el espacio"
+  },
+  {
+    "id": 207,
+    "categoria": "espacio",
+    "tema": "El luna emite luz propia"
+  },
+  {
+    "id": 208,
+    "categoria": "espacio",
+    "tema": "El galaxias emite luz propia"
+  },
+  {
+    "id": 209,
+    "categoria": "espacio",
+    "tema": "El Marte es un planeta enano"
+  },
+  {
+    "id": 210,
+    "categoria": "espacio",
+    "tema": "El estrellas es un planeta enano"
+  },
+  {
+    "id": 211,
+    "categoria": "historia",
+    "tema": "Los cowboys eran mas avanzados de lo que dicen"
+  },
+  {
+    "id": 212,
+    "categoria": "historia",
+    "tema": "Los brujas de Salem eran mas avanzados de lo que dicen"
+  },
+  {
+    "id": 213,
+    "categoria": "historia",
+    "tema": "Los Eden inventaron antes que otros"
+  },
+  {
+    "id": 214,
+    "categoria": "historia",
+    "tema": "Los egipcios inventaron antes que otros"
+  },
+  {
+    "id": 215,
+    "categoria": "historia",
+    "tema": "Los infierno eran mas altos que hoy"
+  },
+  {
+    "id": 216,
+    "categoria": "historia",
+    "tema": "Los Jesus eran mas altos que hoy"
+  },
+  {
+    "id": 217,
+    "categoria": "historia",
+    "tema": "Los romanos tenian mejor higiene"
+  },
+  {
+    "id": 218,
+    "categoria": "historia",
+    "tema": "Los Jesus tenian mejor higiene"
+  },
+  {
+    "id": 219,
+    "categoria": "historia",
+    "tema": "Los Jesus eran mas pacificos"
+  },
+  {
+    "id": 220,
+    "categoria": "historia",
+    "tema": "Los Maria Antonieta eran mas pacificos"
+  },
+  {
+    "id": 221,
+    "categoria": "historia",
+    "tema": "Los egipcios construyeron sin maquinas"
+  },
+  {
+    "id": 222,
+    "categoria": "historia",
+    "tema": "Los Colon construyeron sin maquinas"
+  },
+  {
+    "id": 223,
+    "categoria": "historia",
+    "tema": "Los libreta conocian la electricidad"
+  },
+  {
+    "id": 224,
+    "categoria": "historia",
+    "tema": "Los romanos conocian la electricidad"
+  },
+  {
+    "id": 225,
+    "categoria": "historia",
+    "tema": "Los DNI tenian mapas exactos"
+  },
+  {
+    "id": 226,
+    "categoria": "historia",
+    "tema": "Los cowboys tenian mapas exactos"
+  },
+  {
+    "id": 227,
+    "categoria": "historia",
+    "tema": "Los romanos eran mas ricos de lo que se cree"
+  },
+  {
+    "id": 228,
+    "categoria": "historia",
+    "tema": "Los infierno eran mas ricos de lo que se cree"
+  },
+  {
+    "id": 229,
+    "categoria": "historia",
+    "tema": "Los Eden inventaron el papel"
+  },
+  {
+    "id": 230,
+    "categoria": "historia",
+    "tema": "Los egipcios inventaron el papel"
+  },
+  {
+    "id": 231,
+    "categoria": "ciencia",
+    "tema": "El electricidad es mas duro que el diamante"
+  },
+  {
+    "id": 232,
+    "categoria": "ciencia",
+    "tema": "El gravedad es mas duro que el diamante"
+  },
+  {
+    "id": 233,
+    "categoria": "ciencia",
+    "tema": "El calor conduce mejor que el cobre"
+  },
+  {
+    "id": 234,
+    "categoria": "ciencia",
+    "tema": "El rayos conduce mejor que el cobre"
+  },
+  {
+    "id": 235,
+    "categoria": "ciencia",
+    "tema": "El gravedad hierve a otra temperatura"
+  },
+  {
+    "id": 236,
+    "categoria": "ciencia",
+    "tema": "El rayos hierve a otra temperatura"
+  },
+  {
+    "id": 237,
+    "categoria": "ciencia",
+    "tema": "El calor es un liquido"
+  },
+  {
+    "id": 238,
+    "categoria": "ciencia",
+    "tema": "El temperatura es un liquido"
+  },
+  {
+    "id": 239,
+    "categoria": "ciencia",
+    "tema": "El vidrio no existe como tal"
+  },
+  {
+    "id": 240,
+    "categoria": "ciencia",
+    "tema": "El agua no existe como tal"
+  },
+  {
+    "id": 241,
+    "categoria": "ciencia",
+    "tema": "El atomos es mas pesado que el plomo"
+  },
+  {
+    "id": 242,
+    "categoria": "ciencia",
+    "tema": "El materia es mas pesado que el plomo"
+  },
+  {
+    "id": 243,
+    "categoria": "ciencia",
+    "tema": "El calor se puede crear en laboratorio"
+  },
+  {
+    "id": 244,
+    "categoria": "ciencia",
+    "tema": "El atomos se puede crear en laboratorio"
+  },
+  {
+    "id": 245,
+    "categoria": "ciencia",
+    "tema": "El luz es una ilusion optica"
+  },
+  {
+    "id": 246,
+    "categoria": "ciencia",
+    "tema": "El temperatura es una ilusion optica"
+  },
+  {
+    "id": 247,
+    "categoria": "ciencia",
+    "tema": "El vapor cambia de estado siempre"
+  },
+  {
+    "id": 248,
+    "categoria": "ciencia",
+    "tema": "El oro cambia de estado siempre"
+  },
+  {
+    "id": 249,
+    "categoria": "ciencia",
+    "tema": "El vidrio es mas comun de lo que parece"
+  },
+  {
+    "id": 250,
+    "categoria": "ciencia",
+    "tema": "El oro es mas comun de lo que parece"
+  },
+  {
+    "id": 251,
+    "categoria": "tecnologia",
+    "tema": "El bateria consume mas bateria de lo que parece"
+  },
+  {
+    "id": 252,
+    "categoria": "tecnologia",
+    "tema": "El videos virales consume mas bateria de lo que parece"
+  },
+  {
+    "id": 253,
+    "categoria": "tecnologia",
+    "tema": "El videos virales hace la PC mas lenta"
+  },
+  {
+    "id": 254,
+    "categoria": "tecnologia",
+    "tema": "El cargar hace la PC mas lenta"
+  },
+  {
+    "id": 255,
+    "categoria": "tecnologia",
+    "tema": "El fotos no es seguro"
+  },
+  {
+    "id": 256,
+    "categoria": "tecnologia",
+    "tema": "El IA no es seguro"
+  },
+  {
+    "id": 257,
+    "categoria": "tecnologia",
+    "tema": "El fotos gasta mas datos"
+  },
+  {
+    "id": 258,
+    "categoria": "tecnologia",
+    "tema": "El robot gasta mas datos"
+  },
+  {
+    "id": 259,
+    "categoria": "tecnologia",
+    "tema": "El tecnologia acorta la vida util"
+  },
+  {
+    "id": 260,
+    "categoria": "tecnologia",
+    "tema": "El bateria acorta la vida util"
+  },
+  {
+    "id": 261,
+    "categoria": "tecnologia",
+    "tema": "El apps no sirve para lo que crees"
+  },
+  {
+    "id": 262,
+    "categoria": "tecnologia",
+    "tema": "El TikTok no sirve para lo que crees"
+  },
+  {
+    "id": 263,
+    "categoria": "tecnologia",
+    "tema": "El Instagram es mas rapido que el cable"
+  },
+  {
+    "id": 264,
+    "categoria": "tecnologia",
+    "tema": "El WiFi es mas rapido que el cable"
+  },
+  {
+    "id": 265,
+    "categoria": "tecnologia",
+    "tema": "El celular consume menos de lo que dicen"
+  },
+  {
+    "id": 266,
+    "categoria": "tecnologia",
+    "tema": "El Bluetooth consume menos de lo que dicen"
+  },
+  {
+    "id": 267,
+    "categoria": "tecnologia",
+    "tema": "El apps no protege tu privacidad"
+  },
+  {
+    "id": 268,
+    "categoria": "tecnologia",
+    "tema": "El RAM no protege tu privacidad"
+  },
+  {
+    "id": 269,
+    "categoria": "tecnologia",
+    "tema": "El IA es mas peligroso de lo que parece"
+  },
+  {
+    "id": 270,
+    "categoria": "tecnologia",
+    "tema": "El pantalla es mas peligroso de lo que parece"
+  },
+  {
+    "id": 271,
+    "categoria": "religion",
+    "tema": "Los reyes magos eran mas de los que dicen"
+  },
+  {
+    "id": 272,
+    "categoria": "religion",
+    "tema": "Los dioses eran mas de los que dicen"
+  },
+  {
+    "id": 273,
+    "categoria": "religion",
+    "tema": "El dioses no esta donde crees"
+  },
+  {
+    "id": 274,
+    "categoria": "religion",
+    "tema": "El milagro no esta donde crees"
+  },
+  {
+    "id": 275,
+    "categoria": "religion",
+    "tema": "Los eden no eran como los pintan"
+  },
+  {
+    "id": 276,
+    "categoria": "religion",
+    "tema": "Los cielo no eran como los pintan"
+  },
+  {
+    "id": 277,
+    "categoria": "religion",
+    "tema": "El imperio se interpreto mal"
+  },
+  {
+    "id": 278,
+    "categoria": "religion",
+    "tema": "El alma se interpreto mal"
+  },
+  {
+    "id": 279,
+    "categoria": "religion",
+    "tema": "Los Jesus cambiaron con el tiempo"
+  },
+  {
+    "id": 280,
+    "categoria": "religion",
+    "tema": "Los serpiente cambiaron con el tiempo"
+  },
+  {
+    "id": 281,
+    "categoria": "religion",
+    "tema": "El alma no aparece en el texto original"
+  },
+  {
+    "id": 282,
+    "categoria": "religion",
+    "tema": "El imperio no aparece en el texto original"
+  },
+  {
+    "id": 283,
+    "categoria": "religion",
+    "tema": "Los iglesia eran simbolicos"
+  },
+  {
+    "id": 284,
+    "categoria": "religion",
+    "tema": "Los serpiente eran simbolicos"
+  },
+  {
+    "id": 285,
+    "categoria": "religion",
+    "tema": "El biblia se agrego despues"
+  },
+  {
+    "id": 286,
+    "categoria": "religion",
+    "tema": "El genesis se agrego despues"
+  },
+  {
+    "id": 287,
+    "categoria": "religion",
+    "tema": "Los infierno no son literales"
+  },
+  {
+    "id": 288,
+    "categoria": "religion",
+    "tema": "Los eden no son literales"
+  },
+  {
+    "id": 289,
+    "categoria": "religion",
+    "tema": "El Jesus tiene otro origen"
+  },
+  {
+    "id": 290,
+    "categoria": "religion",
+    "tema": "El imperio tiene otro origen"
+  },
+  {
+    "id": 291,
+    "categoria": "cuerpo",
+    "tema": "El vacunas no funciona como crees"
+  },
+  {
+    "id": 292,
+    "categoria": "cuerpo",
+    "tema": "El acne no funciona como crees"
+  },
+  {
+    "id": 293,
+    "categoria": "cuerpo",
+    "tema": "Los vacunas se regeneran siempre"
+  },
+  {
+    "id": 294,
+    "categoria": "cuerpo",
+    "tema": "Los vista se regeneran siempre"
+  },
+  {
+    "id": 295,
+    "categoria": "cuerpo",
+    "tema": "El sudor es mas fuerte de lo que parece"
+  },
+  {
+    "id": 296,
+    "categoria": "cuerpo",
+    "tema": "El vacunas es mas fuerte de lo que parece"
+  },
+  {
+    "id": 297,
+    "categoria": "cuerpo",
+    "tema": "El celulas no se cansa nunca"
+  },
+  {
+    "id": 298,
+    "categoria": "cuerpo",
+    "tema": "El azucar no se cansa nunca"
+  },
+  {
+    "id": 299,
+    "categoria": "cuerpo",
+    "tema": "Los zanahoria cambian con la edad"
+  },
+  {
+    "id": 300,
+    "categoria": "cuerpo",
+    "tema": "Los huesos cambian con la edad"
+  },
+  {
+    "id": 301,
+    "categoria": "cuerpo",
+    "tema": "El acne se adapta al uso"
+  },
+  {
+    "id": 302,
+    "categoria": "cuerpo",
+    "tema": "El virus se adapta al uso"
+  },
+  {
+    "id": 303,
+    "categoria": "cuerpo",
+    "tema": "Los vacunas no son simetricos"
+  },
+  {
+    "id": 304,
+    "categoria": "cuerpo",
+    "tema": "Los aranas no son simetricos"
+  },
+  {
+    "id": 305,
+    "categoria": "cuerpo",
+    "tema": "El celulas se puede entrenar"
+  },
+  {
+    "id": 306,
+    "categoria": "cuerpo",
+    "tema": "El corazon se puede entrenar"
+  },
+  {
+    "id": 307,
+    "categoria": "cuerpo",
+    "tema": "Los piel funcionan sin cerebro"
+  },
+  {
+    "id": 308,
+    "categoria": "cuerpo",
+    "tema": "Los aranas funcionan sin cerebro"
+  },
+  {
+    "id": 309,
+    "categoria": "cuerpo",
+    "tema": "Los vista son mas sensibles de lo que crees"
+  },
+  {
+    "id": 310,
+    "categoria": "cuerpo",
+    "tema": "Los huesos son mas sensibles de lo que crees"
+  },
+  {
+    "id": 311,
+    "categoria": "comida",
+    "tema": "El gluten no es de donde crees"
+  },
+  {
+    "id": 312,
+    "categoria": "comida",
+    "tema": "El huevo no es de donde crees"
+  },
+  {
+    "id": 313,
+    "categoria": "comida",
+    "tema": "El pizza no es tan sano"
+  },
+  {
+    "id": 314,
+    "categoria": "comida",
+    "tema": "El huevo no es tan sano"
+  },
+  {
+    "id": 315,
+    "categoria": "comida",
+    "tema": "El fruta tiene otro origen"
+  },
+  {
+    "id": 316,
+    "categoria": "comida",
+    "tema": "El tequila tiene otro origen"
+  },
+  {
+    "id": 317,
+    "categoria": "comida",
+    "tema": "El tequila no es lo que parece"
+  },
+  {
+    "id": 318,
+    "categoria": "comida",
+    "tema": "El desayuno no es lo que parece"
+  },
+  {
+    "id": 319,
+    "categoria": "comida",
+    "tema": "El tequila se invento por accidente"
+  },
+  {
+    "id": 320,
+    "categoria": "comida",
+    "tema": "El manzana se invento por accidente"
+  },
+  {
+    "id": 321,
+    "categoria": "comida",
+    "tema": "El tomate no es tradicional"
+  },
+  {
+    "id": 322,
+    "categoria": "comida",
+    "tema": "El tomate no es tradicional"
+  },
+  {
+    "id": 323,
+    "categoria": "comida",
+    "tema": "El desayuno es mas viejo de lo que dicen"
+  },
+  {
+    "id": 324,
+    "categoria": "comida",
+    "tema": "El manzana es mas viejo de lo que dicen"
+  },
+  {
+    "id": 325,
+    "categoria": "comida",
+    "tema": "El cafe cambio con el tiempo"
+  },
+  {
+    "id": 326,
+    "categoria": "comida",
+    "tema": "El MSG cambio con el tiempo"
+  },
+  {
+    "id": 327,
+    "categoria": "comida",
+    "tema": "El dieta no es lo que imaginas"
+  },
+  {
+    "id": 328,
+    "categoria": "comida",
+    "tema": "El verdura no es lo que imaginas"
+  },
+  {
+    "id": 329,
+    "categoria": "comida",
+    "tema": "El comer es mas nutritivo de lo que crees"
+  },
+  {
+    "id": 330,
+    "categoria": "comida",
+    "tema": "El yema es mas nutritivo de lo que crees"
+  },
+  {
+    "id": 331,
+    "categoria": "mitos",
+    "tema": "Los astrologia no traen mala suerte"
+  },
+  {
+    "id": 332,
+    "categoria": "mitos",
+    "tema": "Los numero 13 no traen mala suerte"
+  },
+  {
+    "id": 333,
+    "categoria": "mitos",
+    "tema": "Los fantasma no son reales"
+  },
+  {
+    "id": 334,
+    "categoria": "mitos",
+    "tema": "Los hipnosis no son reales"
+  },
+  {
+    "id": 335,
+    "categoria": "mitos",
+    "tema": "Los pie grande no funcionan"
+  },
+  {
+    "id": 336,
+    "categoria": "mitos",
+    "tema": "Los amuleto no funcionan"
+  },
+  {
+    "id": 337,
+    "categoria": "mitos",
+    "tema": "Los zodiaco son solo supersticion"
+  },
+  {
+    "id": 338,
+    "categoria": "mitos",
+    "tema": "Los amuleto son solo supersticion"
+  },
+  {
+    "id": 339,
+    "categoria": "mitos",
+    "tema": "Los gato negro no tienen fundamento"
+  },
+  {
+    "id": 340,
+    "categoria": "mitos",
+    "tema": "Los leyenda no tienen fundamento"
+  },
+  {
+    "id": 341,
+    "categoria": "mitos",
+    "tema": "Los leyenda no se cumplen"
+  },
+  {
+    "id": 342,
+    "categoria": "mitos",
+    "tema": "Los escalera no se cumplen"
+  },
+  {
+    "id": 343,
+    "categoria": "mitos",
+    "tema": "Los duende son inventados"
+  },
+  {
+    "id": 344,
+    "categoria": "mitos",
+    "tema": "Los karma son inventados"
+  },
+  {
+    "id": 345,
+    "categoria": "mitos",
+    "tema": "Los magia no son ciertos"
+  },
+  {
+    "id": 346,
+    "categoria": "mitos",
+    "tema": "Los astrologia no son ciertos"
+  },
+  {
+    "id": 347,
+    "categoria": "mitos",
+    "tema": "Los leyenda no traen nada"
+  },
+  {
+    "id": 348,
+    "categoria": "mitos",
+    "tema": "Los magia no traen nada"
+  },
+  {
+    "id": 349,
+    "categoria": "mitos",
+    "tema": "Los leyenda son leyendas urbanas"
+  },
+  {
+    "id": 350,
+    "categoria": "mitos",
+    "tema": "Los karma son leyendas urbanas"
+  },
+  {
+    "id": 351,
+    "categoria": "deportes",
+    "tema": "El maraton cansa menos de lo que crees"
+  },
+  {
+    "id": 352,
+    "categoria": "deportes",
+    "tema": "El boxeo cansa menos de lo que crees"
+  },
+  {
+    "id": 353,
+    "categoria": "deportes",
+    "tema": "El basquet no es tan viejo"
+  },
+  {
+    "id": 354,
+    "categoria": "deportes",
+    "tema": "El maraton no es tan viejo"
+  },
+  {
+    "id": 355,
+    "categoria": "deportes",
+    "tema": "El boxeo se invento en otro lugar"
+  },
+  {
+    "id": 356,
+    "categoria": "deportes",
+    "tema": "El olimpico se invento en otro lugar"
+  },
+  {
+    "id": 357,
+    "categoria": "deportes",
+    "tema": "El maraton no requiere tanta fuerza"
+  },
+  {
+    "id": 358,
+    "categoria": "deportes",
+    "tema": "El ciclismo no requiere tanta fuerza"
+  },
+  {
+    "id": 359,
+    "categoria": "deportes",
+    "tema": "El basquet es mas tecnico de lo que parece"
+  },
+  {
+    "id": 360,
+    "categoria": "deportes",
+    "tema": "El gol es mas tecnico de lo que parece"
+  },
+  {
+    "id": 361,
+    "categoria": "deportes",
+    "tema": "El natacion no es solo para jovenes"
+  },
+  {
+    "id": 362,
+    "categoria": "deportes",
+    "tema": "El tenis no es solo para jovenes"
+  },
+  {
+    "id": 363,
+    "categoria": "deportes",
+    "tema": "El bici se puede practicar siempre"
+  },
+  {
+    "id": 364,
+    "categoria": "deportes",
+    "tema": "El gimnasio se puede practicar siempre"
+  },
+  {
+    "id": 365,
+    "categoria": "deportes",
+    "tema": "El deporte no es tan peligroso"
+  },
+  {
+    "id": 366,
+    "categoria": "deportes",
+    "tema": "El deporte no es tan peligroso"
+  },
+  {
+    "id": 367,
+    "categoria": "deportes",
+    "tema": "El natacion requiere mas estrategia"
+  },
+  {
+    "id": 368,
+    "categoria": "deportes",
+    "tema": "El basquet requiere mas estrategia"
+  },
+  {
+    "id": 369,
+    "categoria": "deportes",
+    "tema": "El natacion no es tan simple"
+  },
+  {
+    "id": 370,
+    "categoria": "deportes",
+    "tema": "El ejercicio no es tan simple"
+  },
+  {
+    "id": 371,
+    "categoria": "musica",
+    "tema": "La oir no mejora el coeficiente"
+  },
+  {
+    "id": 372,
+    "categoria": "musica",
+    "tema": "La guitarra no mejora el coeficiente"
+  },
+  {
+    "id": 373,
+    "categoria": "musica",
+    "tema": "El guitarra no es tan complejo"
+  },
+  {
+    "id": 374,
+    "categoria": "musica",
+    "tema": "El baile no es tan complejo"
+  },
+  {
+    "id": 375,
+    "categoria": "musica",
+    "tema": "La concierto no daña el oido"
+  },
+  {
+    "id": 376,
+    "categoria": "musica",
+    "tema": "La baile no daña el oido"
+  },
+  {
+    "id": 377,
+    "categoria": "musica",
+    "tema": "El baile se puede aprender"
+  },
+  {
+    "id": 378,
+    "categoria": "musica",
+    "tema": "El ritmo se puede aprender"
+  },
+  {
+    "id": 379,
+    "categoria": "musica",
+    "tema": "La musica clasica no es solo para talentosos"
+  },
+  {
+    "id": 380,
+    "categoria": "musica",
+    "tema": "La guitarra no es solo para talentosos"
+  },
+  {
+    "id": 381,
+    "categoria": "musica",
+    "tema": "El musica clasica no es tan viejo"
+  },
+  {
+    "id": 382,
+    "categoria": "musica",
+    "tema": "El bailar no es tan viejo"
+  },
+  {
+    "id": 383,
+    "categoria": "musica",
+    "tema": "La melodia no causa violencia"
+  },
+  {
+    "id": 384,
+    "categoria": "musica",
+    "tema": "La guitarra no causa violencia"
+  },
+  {
+    "id": 385,
+    "categoria": "musica",
+    "tema": "El audicion es mas universal"
+  },
+  {
+    "id": 386,
+    "categoria": "musica",
+    "tema": "El oir es mas universal"
+  },
+  {
+    "id": 387,
+    "categoria": "musica",
+    "tema": "La oir no es solo ritmo"
+  },
+  {
+    "id": 388,
+    "categoria": "musica",
+    "tema": "La nota no es solo ritmo"
+  },
+  {
+    "id": 389,
+    "categoria": "musica",
+    "tema": "El ritmo no se olvida"
+  },
+  {
+    "id": 390,
+    "categoria": "musica",
+    "tema": "El piano no se olvida"
+  },
+  {
+    "id": 391,
+    "categoria": "idioma",
+    "tema": "El palabra no es el mas hablado"
+  },
+  {
+    "id": 392,
+    "categoria": "idioma",
+    "tema": "El italiano no es el mas hablado"
+  },
+  {
+    "id": 393,
+    "categoria": "idioma",
+    "tema": "El arabe tiene mas palabras"
+  },
+  {
+    "id": 394,
+    "categoria": "idioma",
+    "tema": "El gramatica tiene mas palabras"
+  },
+  {
+    "id": 395,
+    "categoria": "idioma",
+    "tema": "El japones no es tan dificil"
+  },
+  {
+    "id": 396,
+    "categoria": "idioma",
+    "tema": "El ingles no es tan dificil"
+  },
+  {
+    "id": 397,
+    "categoria": "idioma",
+    "tema": "El gramatica se puede aprender rapido"
+  },
+  {
+    "id": 398,
+    "categoria": "idioma",
+    "tema": "El vocabulario se puede aprender rapido"
+  },
+  {
+    "id": 399,
+    "categoria": "idioma",
+    "tema": "El frances no es universal"
+  },
+  {
+    "id": 400,
+    "categoria": "idioma",
+    "tema": "El esperanto no es universal"
+  },
+  {
+    "id": 401,
+    "categoria": "idioma",
+    "tema": "El vocabulario tiene mas dialectos"
+  },
+  {
+    "id": 402,
+    "categoria": "idioma",
+    "tema": "El espanol tiene mas dialectos"
+  },
+  {
+    "id": 403,
+    "categoria": "idioma",
+    "tema": "El ingles no es el mas antiguo"
+  },
+  {
+    "id": 404,
+    "categoria": "idioma",
+    "tema": "El japones no es el mas antiguo"
+  },
+  {
+    "id": 405,
+    "categoria": "idioma",
+    "tema": "El italiano es mas logico"
+  },
+  {
+    "id": 406,
+    "categoria": "idioma",
+    "tema": "El palabra es mas logico"
+  },
+  {
+    "id": 407,
+    "categoria": "idioma",
+    "tema": "El acentos no es tan simple"
+  },
+  {
+    "id": 408,
+    "categoria": "idioma",
+    "tema": "El acentos no es tan simple"
+  },
+  {
+    "id": 409,
+    "categoria": "idioma",
+    "tema": "El chino se usa mas de lo que crees"
+  },
+  {
+    "id": 410,
+    "categoria": "idioma",
+    "tema": "El lengua se usa mas de lo que crees"
+  },
+  {
+    "id": 411,
+    "categoria": "geografia",
+    "tema": "El Polo Norte no es una linea"
+  },
+  {
+    "id": 412,
+    "categoria": "geografia",
+    "tema": "El mapa no es una linea"
+  },
+  {
+    "id": 413,
+    "categoria": "geografia",
+    "tema": "El volcan se mueve"
+  },
+  {
+    "id": 414,
+    "categoria": "geografia",
+    "tema": "El ecuador se mueve"
+  },
+  {
+    "id": 415,
+    "categoria": "geografia",
+    "tema": "El volcan no es lo que parece"
+  },
+  {
+    "id": 416,
+    "categoria": "geografia",
+    "tema": "El geografia no es lo que parece"
+  },
+  {
+    "id": 417,
+    "categoria": "geografia",
+    "tema": "El montana es mas grande de lo que crees"
+  },
+  {
+    "id": 418,
+    "categoria": "geografia",
+    "tema": "El bermudas es mas grande de lo que crees"
+  },
+  {
+    "id": 419,
+    "categoria": "geografia",
+    "tema": "El clima no es tierra firme"
+  },
+  {
+    "id": 420,
+    "categoria": "geografia",
+    "tema": "El oceano no es tierra firme"
+  },
+  {
+    "id": 421,
+    "categoria": "geografia",
+    "tema": "El rio cambia con el tiempo"
+  },
+  {
+    "id": 422,
+    "categoria": "geografia",
+    "tema": "El Tierra cambia con el tiempo"
+  },
+  {
+    "id": 423,
+    "categoria": "geografia",
+    "tema": "El pais no es el centro"
+  },
+  {
+    "id": 424,
+    "categoria": "geografia",
+    "tema": "El bermudas no es el centro"
+  },
+  {
+    "id": 425,
+    "categoria": "geografia",
+    "tema": "El pais es mas pequeño"
+  },
+  {
+    "id": 426,
+    "categoria": "geografia",
+    "tema": "El Polo Norte es mas pequeño"
+  },
+  {
+    "id": 427,
+    "categoria": "geografia",
+    "tema": "El desierto no esta donde crees"
+  },
+  {
+    "id": 428,
+    "categoria": "geografia",
+    "tema": "El oceano no esta donde crees"
+  },
+  {
+    "id": 429,
+    "categoria": "geografia",
+    "tema": "El Polo Norte es mas complejo"
+  },
+  {
+    "id": 430,
+    "categoria": "geografia",
+    "tema": "El lago Ness es mas complejo"
+  },
+  {
+    "id": 431,
+    "categoria": "economia",
+    "tema": "El impuesto no viene de donde crees"
+  },
+  {
+    "id": 432,
+    "categoria": "economia",
+    "tema": "El impuesto no viene de donde crees"
+  },
+  {
+    "id": 433,
+    "categoria": "economia",
+    "tema": "El mercado no garantiza exito"
+  },
+  {
+    "id": 434,
+    "categoria": "economia",
+    "tema": "El precio no garantiza exito"
+  },
+  {
+    "id": 435,
+    "categoria": "economia",
+    "tema": "Los inflacion no pagan mas"
+  },
+  {
+    "id": 436,
+    "categoria": "economia",
+    "tema": "Los inflacion no pagan mas"
+  },
+  {
+    "id": 437,
+    "categoria": "economia",
+    "tema": "El moneda no es tan justo"
+  },
+  {
+    "id": 438,
+    "categoria": "economia",
+    "tema": "El impuesto no es tan justo"
+  },
+  {
+    "id": 439,
+    "categoria": "economia",
+    "tema": "El inflacion no es tan simple"
+  },
+  {
+    "id": 440,
+    "categoria": "economia",
+    "tema": "El ricos no es tan simple"
+  },
+  {
+    "id": 441,
+    "categoria": "economia",
+    "tema": "El moneda no es eterno"
+  },
+  {
+    "id": 442,
+    "categoria": "economia",
+    "tema": "El ricos no es eterno"
+  },
+  {
+    "id": 443,
+    "categoria": "economia",
+    "tema": "Los capital no son todos corruptos"
+  },
+  {
+    "id": 444,
+    "categoria": "economia",
+    "tema": "Los ricos no son todos corruptos"
+  },
+  {
+    "id": 445,
+    "categoria": "economia",
+    "tema": "El salario no es el mejor sistema"
+  },
+  {
+    "id": 446,
+    "categoria": "economia",
+    "tema": "El negocio no es el mejor sistema"
+  },
+  {
+    "id": 447,
+    "categoria": "economia",
+    "tema": "El economia no funciona siempre"
+  },
+  {
+    "id": 448,
+    "categoria": "economia",
+    "tema": "El mercado no funciona siempre"
+  },
+  {
+    "id": 449,
+    "categoria": "economia",
+    "tema": "El salario no es tan estable"
+  },
+  {
+    "id": 450,
+    "categoria": "economia",
+    "tema": "El mercado no es tan estable"
+  }
 ]

@@ -15,7 +15,7 @@ const str = (v) => (typeof v === "string" ? v.trim() : v == null ? "" : String(v
 const guion = await generarGuion(tema);
 const bloques = (Array.isArray(guion.bloques) ? guion.bloques : [])
   .filter((b) => b && typeof b === "object")
-  .slice(0, 8);
+  .slice(0, 10);
 if (bloques.length === 0) throw new Error("La IA devolvio un guion sin bloques");
 
 let titulo = str(guion.titulo) || tema;

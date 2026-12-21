@@ -1,5 +1,5 @@
 import React from "react";
-import { ALTS, FONDOS, TEMAS_NUEVOS } from "./temas_extra";
+import { ALTS, FONDOS, TEMAS_NUEVOS, ALT2S } from "./temas_extra";
 
 // ---------- temas visuales ----------
 // Cada tema del video tiene su propio dibujo animado (heroe), sus colores de fondo
@@ -18,6 +18,7 @@ export type Tema = {
   id: string;
   Hero: React.FC<HeroProps>;
   Alt: React.FC<HeroProps>; // segunda animacion distinta del mismo tema
+  Alt2?: React.FC<HeroProps>; // tercera animacion opcional para mas variedad
   Fondo?: React.FC<FondoProps>; // dibujitos animados de fondo propios del tema
   acento1: string;
   acento2: string;
@@ -539,6 +540,11 @@ export const TEMAS: Record<string, Tema> = {
   lupa: { id: "lupa", Hero: HeroLupa, Alt: ALTS.lupa, Fondo: FONDOS.lupa, acento1: "#4dd8ff", acento2: "#ffd23f", silueta: false },
   ...TEMAS_NUEVOS,
 };
+
+// Variantes adicionales opcionales por tema (Alt2).
+for (const k of Object.keys(ALT2S)) {
+  if (TEMAS[k]) TEMAS[k].Alt2 = ALT2S[k];
+}
 
 // Palabras clave (sin acentos) -> tema visual. El primero que coincide gana.
 const REGLAS: [string, RegExp][] = [
