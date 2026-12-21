@@ -58,7 +58,7 @@ try {
 
 execFileSync(
   "ffmpeg",
-  ["-y", "-i", outSilent, "-i", join(absFolder, "voz.wav"), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", join(absFolder, "video.mp4")],
+  ["-y", "-i", outSilent, "-i", join(absFolder, "voz.wav"), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", join(absFolder, "video.mp4")],
   { stdio: "inherit" }
 );
 console.log("OK", join(absFolder, "video.mp4"));
